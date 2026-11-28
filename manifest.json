@@ -2,7 +2,7 @@
   "name": "PULSE — DaniloSivukha",
   "short_name": "PULSE",
   "description": "Медитативная головоломка о балансе пульса",
-  "start_url": "/index.html",
+  "start_url": "https://danilosivukha.github.io/PULSE//index.html",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0D1117",
