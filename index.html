@@ -10,98 +10,43 @@
 <meta name="apple-mobile-web-app-title" content="PULSE">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="PULSE">
-<meta name="msapplication-TileColor" content="#0D1117">
-<meta name="msapplication-tap-highlight" content="no">
-
-<!-- Favicon -->
 <link rel="icon" type="image/png" href="pulse-logo.png">
 <link rel="apple-touch-icon" href="pulse-logo.png">
-<link rel="apple-touch-icon" sizes="192x192" href="pulse-logo.png">
-
-<!-- PWA Manifest -->
 <link rel="manifest" href="manifest.json">
-
-<title>PULSE</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<title>PULSE v1.3 — DaniloSivukha</title>
 <style>
 :root{
-  --bg:#0D1117;
-  --bg-2:#161B22;
-  --bg-3:#1C222B;
-  --surface:#21262D;
-  --surface-2:#2A323D;
-  --border:#30363D;
-  --text:#E6EDF3;
-  --text-2:#B1BAC4;
-  --text-muted:#6E7681;
-  --red:#E63946;
-  --red-bright:#FF5C6B;
-  --red-dim:#7B2D35;
-  --amber:#F0A050;
-  --gold:#FFC857;
-  --safe-top: env(safe-area-inset-top, 0px);
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --bg:#0D1117;--bg-2:#161B22;--bg-3:#1C222B;--surface:#21262D;--surface-2:#2A323D;
+  --border:#30363D;--text:#E6EDF3;--text-2:#B1BAC4;--text-muted:#6E7681;
+  --red:#E63946;--red-bright:#FF5C6B;--red-dim:#7B2D35;--amber:#F0A050;--gold:#FFC857;
+  --green:#4ADE80;--blue:#60A5FA;--purple:#A78BFA;
+  --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0;}
-html,body{
-  height:100%;overflow:hidden;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  color:var(--text);background:var(--bg);
-  user-select:none;-webkit-user-select:none;
-  overscroll-behavior:none;touch-action:none;
-}
+html,body{height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--bg);user-select:none;-webkit-user-select:none;overscroll-behavior:none;touch-action:none;}
 button{font-family:inherit;border:none;cursor:pointer;background:none;color:inherit;}
-
-.screen{
-  position:fixed;inset:0;display:none;flex-direction:column;
-  height:100vh;height:100dvh;overflow:hidden;
-  background:var(--bg);
-}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;background:var(--bg);}
 .screen.active{display:flex;animation:fadeIn .3s ease;}
 @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
 
-#screen-loading{
-  background:radial-gradient(ellipse at center,#1C222B 0%,#0A0E13 100%);
-  align-items:center;justify-content:center;gap:20px;padding:30px;
-}
-.dev-logo-container{
-  position:relative;width:96px;height:96px;border-radius:24px;
-  overflow:hidden;box-shadow:0 8px 32px rgba(230,57,70,.2);
-  background:linear-gradient(145deg,#2A323D,#161B22);
-  display:flex;align-items:center;justify-content:center;
-}
+/* LOADING */
+#screen-loading{background:radial-gradient(ellipse at center,#1C222B 0%,#0A0E13 100%);align-items:center;justify-content:center;gap:20px;padding:30px;}
+.dev-logo-container{position:relative;width:96px;height:96px;border-radius:24px;overflow:hidden;box-shadow:0 8px 32px rgba(230,57,70,.2);background:linear-gradient(145deg,#2A323D,#161B22);display:flex;align-items:center;justify-content:center;}
 .dev-logo-img{width:100%;height:100%;object-fit:cover;position:relative;z-index:2;}
-.dev-logo-fallback{
-  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  color:var(--red-bright);font-size:36px;font-weight:900;
-  background:linear-gradient(180deg,#FF8B96,#E63946);
-  -webkit-background-clip:text;background-clip:text;color:transparent;z-index:1;
-}
+.dev-logo-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--red-bright);font-size:36px;font-weight:900;background:linear-gradient(180deg,#FF8B96,#E63946);-webkit-background-clip:text;background-clip:text;color:transparent;z-index:1;}
 .dev-name{font-size:13px;font-weight:700;letter-spacing:6px;color:var(--text-muted);text-transform:uppercase;}
 .game-title-wrapper{text-align:center;margin:8px 0;}
-.game-name{
-  font-size:clamp(44px,12vw,72px);font-weight:900;letter-spacing:.15em;
-  background:linear-gradient(180deg,#FFF 0%,#B1BAC4 50%,#6E7681 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  display:inline-block;animation:heartbeat 2.5s ease-in-out infinite;
-}
-@keyframes heartbeat{
-  0%,100%{transform:scale(1);}
-  15%{transform:scale(1.06);}
-  30%{transform:scale(1);}
-  45%{transform:scale(1.04);}
-  60%{transform:scale(1);}
-}
-.ecg-line{
-  width:120px;height:30px;margin:0 auto;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30'%3E%3Cpath d='M0,15 L30,15 L35,5 L45,25 L55,15 L120,15' fill='none' stroke='%23E63946' stroke-width='2'/%3E%3C/svg%3E") no-repeat center;
-  background-size:contain;opacity:.8;animation:ecgPulse 2.5s ease-in-out infinite;
-}
+.game-name{font-size:clamp(44px,12vw,72px);font-weight:900;letter-spacing:.15em;background:linear-gradient(180deg,#FFF 0%,#B1BAC4 50%,#6E7681 100%);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;animation:heartbeat 2.5s ease-in-out infinite;}
+@keyframes heartbeat{0%,100%{transform:scale(1);}15%{transform:scale(1.06);}30%{transform:scale(1);}45%{transform:scale(1.04);}60%{transform:scale(1);}}
+.ecg-line{width:120px;height:30px;margin:0 auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30'%3E%3Cpath d='M0,15 L30,15 L35,5 L45,25 L55,15 L120,15' fill='none' stroke='%23E63946' stroke-width='2'/%3E%3C/svg%3E") no-repeat center;background-size:contain;opacity:.8;animation:ecgPulse 2.5s ease-in-out infinite;}
 @keyframes ecgPulse{0%,100%{opacity:.4;}15%,45%{opacity:1;}}
 .game-tagline{font-size:11px;color:var(--text-muted);letter-spacing:4px;text-transform:uppercase;font-weight:600;margin-top:4px;}
 .load-bar{width:min(260px,70vw);height:4px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden;margin-top:28px;}
 .load-fill{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--red-bright));border-radius:2px;transition:width .2s linear;}
 .load-label{font-size:10px;color:var(--text-muted);letter-spacing:3px;text-transform:uppercase;margin-top:10px;}
 
+/* MENU */
 #screen-menu{background:radial-gradient(ellipse at 50% 30%,#1C222B 0%,#0A0E13 70%);align-items:center;justify-content:center;padding:30px 24px;position:relative;overflow:hidden;}
 .menu-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
 .menu-bg canvas{width:100%;height:100%;}
@@ -113,36 +58,37 @@ button{font-family:inherit;border:none;cursor:pointer;background:none;color:inhe
 .menu-title{font-size:clamp(48px,14vw,80px);font-weight:900;letter-spacing:.15em;background:linear-gradient(180deg,#FFF 0%,#B1BAC4 50%,#6E7681 100%);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1;margin:6px 0 8px;animation:heartbeat 2.5s ease-in-out infinite;}
 .menu-subtitle{font-size:11px;color:var(--text-muted);letter-spacing:5px;text-transform:uppercase;font-weight:600;margin-bottom:40px;}
 .menu-buttons{display:flex;flex-direction:column;gap:12px;width:100%;}
-
-.btn{padding:17px 24px;font-size:14px;font-weight:800;letter-spacing:2px;text-transform:uppercase;border-radius:14px;transition:transform .1s,box-shadow .1s,background .15s;border:1px solid transparent;width:100%;}
+.btn{padding:17px 24px;font-size:14px;font-weight:800;letter-spacing:2px;text-transform:uppercase;border-radius:14px;transition:transform .1s,box-shadow .1s,background .15s;border:1px solid transparent;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;}
 .btn-primary{background:linear-gradient(180deg,var(--red-bright),var(--red));color:#fff;box-shadow:0 4px 0 var(--red-dim),0 8px 24px rgba(230,57,70,.3);border-color:rgba(255,255,255,.15);}
 .btn-primary:active{transform:translateY(4px);box-shadow:0 0 0 var(--red-dim),0 4px 12px rgba(230,57,70,.2);}
 .btn-secondary{background:rgba(33,38,45,.8);color:var(--text);box-shadow:0 3px 0 var(--bg-3),0 6px 16px rgba(0,0,0,.3);border:1px solid var(--border);}
 .btn-secondary:active{transform:translateY(3px);box-shadow:0 0 0 var(--bg-3),0 2px 8px rgba(0,0,0,.2);}
 .menu-footer{position:absolute;bottom:max(16px,var(--safe-bottom));left:0;right:0;text-align:center;font-size:10px;color:var(--text-muted);letter-spacing:3px;text-transform:uppercase;opacity:.6;z-index:1;}
 
+/* TOP BAR */
+.top-bar{padding:calc(12px + var(--safe-top)) 16px 12px;border-bottom:1px solid var(--border);background:var(--bg-2);display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.top-bar h2{flex:1;text-align:center;font-size:17px;font-weight:700;margin-right:40px;}
+.icon-btn{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text-2);background:var(--surface);border:1px solid var(--border);flex-shrink:0;}
+.icon-btn:active{background:var(--surface-2);}
+
+/* LEVELS */
 #screen-levels{background:var(--bg);}
-.levels-header{padding:calc(12px + var(--safe-top)) 16px 12px;border-bottom:1px solid var(--border);background:var(--bg-2);display:flex;align-items:center;gap:12px;flex-shrink:0;}
-.levels-header h2{flex:1;text-align:center;font-size:17px;font-weight:700;margin-right:40px;}
-.levels-back{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text-2);background:var(--surface);border:1px solid var(--border);flex-shrink:0;}
-.levels-back:active{background:var(--surface-2);}
 .levels-wrap{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px;padding-bottom:calc(16px + var(--safe-bottom));}
-.levels-chapter{font-size:11px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;font-weight:700;margin:16px 0 8px 4px;}
+.levels-chapter{font-size:11px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;font-weight:700;margin:16px 0 8px 4px;display:flex;align-items:center;gap:8px;}
+.levels-chapter::after{content:"";flex:1;height:1px;background:var(--border);}
 .levels-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px;}
 .level-btn{aspect-ratio:1/1;border-radius:14px;background:var(--surface);color:var(--text);font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;position:relative;border:1px solid var(--border);transition:all .1s;}
 .level-btn:active:not(.locked){transform:translateY(2px);}
 .level-btn.locked{background:var(--bg-2);color:var(--text-muted);cursor:not-allowed;border-color:rgba(255,255,255,.04);}
-.level-btn.locked::before{content:"🔒";font-size:14px;opacity:.4;}
+.level-btn.locked::before{content:"\f023";font-family:"Font Awesome 6 Free";font-weight:900;font-size:14px;opacity:.4;}
 .level-btn.locked .lvl-num{display:none;}
 .level-btn.completed{background:linear-gradient(180deg,rgba(230,57,70,.15),rgba(230,57,70,.08));border-color:rgba(230,57,70,.4);color:var(--red-bright);}
 .level-btn.current{border-color:var(--red);border-width:2px;box-shadow:0 0 20px rgba(230,57,70,.3);color:var(--red-bright);}
+.level-btn.custom{background:linear-gradient(180deg,rgba(167,139,250,.15),rgba(167,139,250,.08));border-color:rgba(167,139,250,.4);color:var(--purple);}
 .lvl-stars{font-size:8px;letter-spacing:1.5px;color:var(--gold);line-height:1;}
 
+/* SETTINGS */
 #screen-settings{background:var(--bg);}
-.settings-header{padding:calc(12px + var(--safe-top)) 16px 12px;border-bottom:1px solid var(--border);background:var(--bg-2);display:flex;align-items:center;gap:12px;flex-shrink:0;}
-.settings-header h2{flex:1;text-align:center;font-size:17px;font-weight:700;margin-right:40px;}
-.settings-back{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text-2);background:var(--surface);border:1px solid var(--border);flex-shrink:0;}
-.settings-back:active{background:var(--surface-2);}
 .settings-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px;padding-bottom:calc(16px + var(--safe-bottom));}
 .settings-section{margin-bottom:24px;}
 .settings-section-title{font-size:13px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;padding-left:4px;}
@@ -150,7 +96,7 @@ button{font-family:inherit;border:none;cursor:pointer;background:none;color:inhe
 .setting-item{display:flex;align-items:center;justify-content:space-between;padding:16px;gap:12px;border-bottom:1px solid var(--border);}
 .setting-item:last-child{border-bottom:none;}
 .setting-item-left{display:flex;align-items:center;gap:12px;flex:1;min-width:0;}
-.setting-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:var(--surface);}
+.setting-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;background:var(--surface);color:var(--text-2);}
 .setting-text{flex:1;min-width:0;}
 .setting-label{font-size:15px;font-weight:500;color:var(--text);}
 .setting-sublabel{font-size:12px;color:var(--text-muted);margin-top:2px;}
@@ -163,35 +109,42 @@ button{font-family:inherit;border:none;cursor:pointer;background:none;color:inhe
 .segmented-control{display:flex;background:var(--surface);border-radius:8px;padding:2px;margin:0 16px 16px;gap:2px;}
 .segmented-control button{flex:1;padding:10px 8px;font-size:13px;font-weight:600;color:var(--text-muted);border-radius:6px;transition:all .2s;}
 .segmented-control button.active{background:var(--bg-2);color:var(--text);box-shadow:0 2px 4px rgba(0,0,0,.2);}
-.segmented-control button.active[data-diff="easy"]{color:#4ADE80;}
+.segmented-control button.active[data-diff="easy"]{color:var(--green);}
 .segmented-control button.active[data-diff="normal"]{color:var(--amber);}
 .segmented-control button.active[data-diff="hard"]{color:var(--red-bright);}
-.danger-btn{width:100%;padding:16px;background:var(--bg-2);border:1px solid var(--border);border-radius:12px;color:var(--red-bright);font-size:15px;font-weight:600;transition:background .2s;}
+.danger-btn{width:100%;padding:16px;background:var(--bg-2);border:1px solid var(--border);border-radius:12px;color:var(--red-bright);font-size:15px;font-weight:600;transition:background .2s;margin-top:8px;}
 .danger-btn:active{background:var(--surface);}
 .info-card{background:var(--bg-2);border:1px solid var(--border);border-radius:12px;padding:24px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin-top:8px;}
-.info-logo{width:64px;height:64px;border-radius:16px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:var(--red-bright);box-shadow:0 4px 12px rgba(230,57,70,.2);}
+.info-logo{width:64px;height:64px;border-radius:16px;background:var(--surface);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(230,57,70,.2);overflow:hidden;}
+.info-logo img{width:100%;height:100%;object-fit:cover;}
+.info-logo-fallback{font-size:24px;font-weight:900;color:var(--red-bright);}
 .info-card h3{font-size:16px;font-weight:700;}
 .info-card .version{font-size:11px;color:var(--text-muted);letter-spacing:1px;}
 .info-card p{font-size:13px;color:var(--text-muted);line-height:1.5;margin-top:4px;}
 .info-card p b{color:var(--text);}
+.info-card a{color:var(--blue);text-decoration:none;font-weight:600;}
 
+/* GAME */
 #screen-game{background:radial-gradient(ellipse at center,#161B22 0%,#0A0E13 100%);}
 .game-top{padding:calc(12px + var(--safe-top)) 16px 8px;flex-shrink:0;display:flex;flex-direction:column;gap:10px;}
 .game-top-row{display:flex;align-items:center;justify-content:space-between;gap:10px;}
 .game-meta{display:flex;align-items:center;gap:12px;}
 .game-lvl{display:flex;flex-direction:column;}
 .game-lvl-label{font-size:9px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;font-weight:700;}
-.game-lvl-num{font-size:18px;font-weight:900;color:var(--text);line-height:1.1;}
-.game-hearts{display:flex;flex-direction:column;align-items:flex-end;}
-.game-hearts-label{font-size:9px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;font-weight:700;}
-.game-hearts-val{font-size:14px;font-weight:800;color:var(--red-bright);line-height:1.1;}
+.game-lvl-num{font-size:16px;font-weight:900;color:var(--text);line-height:1.1;}
+.game-stats{display:flex;gap:14px;align-items:center;}
+.game-stat{display:flex;flex-direction:column;align-items:flex-end;}
+.game-stat-label{font-size:9px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;font-weight:700;}
+.game-stat-val{font-size:14px;font-weight:800;line-height:1.1;}
+.game-stat-val.hearts{color:var(--red-bright);}
+.game-stat-val.time{color:var(--gold);}
 .pulse-wrap{padding:0 16px 10px;flex-shrink:0;}
 .pulse-bar{height:24px;background:rgba(255,255,255,.04);border-radius:12px;position:relative;overflow:hidden;border:1px solid var(--border);}
 .pulse-fill{height:100%;width:100%;border-radius:11px;background:linear-gradient(90deg,var(--red-dim),var(--red),var(--red-bright));transition:width .18s linear,background .3s;}
 .pulse-bar.warning .pulse-fill{background:linear-gradient(90deg,var(--red),var(--danger));}
 .pulse-label{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;font-weight:800;font-size:12px;text-shadow:0 1px 4px rgba(0,0,0,.8);pointer-events:none;}
 .canvas-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:8px 16px;min-height:0;min-width:0;overflow:hidden;}
-#game-canvas{display:block;touch-action:none;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.6);background:var(--floor);}
+#game-canvas{display:block;touch-action:none;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.6);background:#11161D;}
 .controls{flex-shrink:0;padding:12px 16px;padding-bottom:calc(16px + var(--safe-bottom));display:flex;justify-content:center;}
 .dpad{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:8px;width:clamp(160px,45vw,200px);height:clamp(160px,45vw,200px);}
 .dpad-btn{background:linear-gradient(180deg,var(--surface),var(--bg-2));color:var(--text-2);border-radius:14px;border:1px solid var(--border);font-size:18px;font-weight:800;box-shadow:0 3px 0 var(--bg-3);display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;}
@@ -201,6 +154,7 @@ button{font-family:inherit;border:none;cursor:pointer;background:none;color:inhe
 .dpad-right{grid-area:2/3/3/4;}
 .dpad-down{grid-area:3/2/4/3;}
 
+/* OVERLAYS */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:100;backdrop-filter:blur(12px);padding:24px;}
 .overlay.active{display:flex;animation:fadeIn .3s;}
 .overlay-card{background:var(--bg-2);border-radius:24px;padding:28px 24px;text-align:center;max-width:340px;width:100%;box-shadow:0 24px 64px rgba(0,0,0,.7);animation:cardPop .45s cubic-bezier(.34,1.56,.64,1);display:flex;flex-direction:column;gap:8px;}
@@ -212,7 +166,7 @@ button{font-family:inherit;border:none;cursor:pointer;background:none;color:inhe
 .star{font-size:40px;color:var(--bg-3);transition:all .4s cubic-bezier(.34,1.56,.64,1);transform:scale(.5);opacity:.3;}
 .star.on{color:var(--gold);opacity:1;transform:scale(1);filter:drop-shadow(0 4px 12px rgba(255,200,87,.6));}
 .overlay-card .btn{margin-top:8px;}
-.overlay-stats{display:flex;justify-content:center;gap:24px;margin:8px 0;font-size:12px;color:var(--text-muted);}
+.overlay-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0;font-size:12px;color:var(--text-muted);}
 .overlay-stats div{display:flex;flex-direction:column;gap:4px;}
 .overlay-stats b{color:var(--text);font-size:16px;font-weight:800;}
 
@@ -230,30 +184,62 @@ button{font-family:inherit;border:none;cursor:pointer;background:none;color:inhe
 .toast{position:fixed;bottom:max(32px,var(--safe-bottom));left:50%;transform:translate(-50%,100px);background:var(--surface);color:var(--text);padding:12px 24px;border-radius:100px;font-size:13px;font-weight:700;z-index:300;transition:transform .35s;box-shadow:0 8px 32px rgba(0,0,0,.6);pointer-events:none;max-width:calc(100vw - 48px);text-align:center;}
 .toast.show{transform:translate(-50%,0);}
 
-/* Install prompt */
-.install-prompt{
-  position:fixed;bottom:calc(20px + var(--safe-bottom));left:50%;transform:translateX(-50%);
-  background:var(--bg-2);border:1px solid var(--border);border-radius:16px;
-  padding:16px 20px;display:none;align-items:center;gap:12px;
-  box-shadow:0 8px 32px rgba(0,0,0,.5);z-index:200;
-  max-width:calc(100vw - 40px);
-}
+/* EDITOR */
+#screen-editor{background:var(--bg);}
+.editor-wrap{flex:1;display:flex;flex-direction:column;padding:12px;padding-bottom:calc(12px + var(--safe-bottom));gap:10px;overflow:hidden;}
+.editor-canvas-wrap{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;background:var(--bg-2);border-radius:12px;border:1px solid var(--border);padding:8px;}
+#editor-canvas{display:block;touch-action:none;border-radius:8px;background:#11161D;}
+.editor-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.editor-tool{padding:10px 4px;background:var(--surface);border:1px solid var(--border);border-radius:10px;font-size:11px;font-weight:700;color:var(--text-2);display:flex;flex-direction:column;align-items:center;gap:4px;transition:all .1s;}
+.editor-tool i{font-size:16px;}
+.editor-tool.active{background:var(--red);color:#fff;border-color:var(--red-bright);}
+.editor-tool:active{transform:scale(0.95);}
+.editor-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+.editor-actions .btn{padding:12px;font-size:12px;}
+.editor-size-control{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px;background:var(--bg-2);border-radius:10px;border:1px solid var(--border);}
+.editor-size-control button{width:36px;height:36px;border-radius:8px;background:var(--surface);border:1px solid var(--border);color:var(--text);font-size:18px;font-weight:800;}
+.editor-size-control button:active{background:var(--surface-2);}
+.editor-size-control span{font-size:14px;font-weight:700;min-width:40px;text-align:center;}
+
+/* LIBRARY */
+#screen-library{background:var(--bg);}
+.library-wrap{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px;padding-bottom:calc(16px + var(--safe-bottom));}
+.library-empty{text-align:center;padding:40px 20px;color:var(--text-muted);font-size:14px;}
+.library-empty i{font-size:48px;margin-bottom:12px;opacity:.3;}
+.library-item{background:var(--bg-2);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;}
+.library-item-info{flex:1;min-width:0;}
+.library-item-name{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.library-item-meta{font-size:11px;color:var(--text-muted);margin-top:2px;}
+.library-item-actions{display:flex;gap:6px;}
+.library-item-actions button{width:36px;height:36px;border-radius:8px;background:var(--surface);border:1px solid var(--border);color:var(--text-2);font-size:14px;}
+.library-item-actions button:active{background:var(--surface-2);}
+.library-item-actions button.danger{color:var(--red-bright);}
+
+/* INSTALL */
+.install-prompt{position:fixed;bottom:calc(20px + var(--safe-bottom));left:50%;transform:translateX(-50%);background:var(--bg-2);border:1px solid var(--border);border-radius:16px;padding:16px 20px;display:none;align-items:center;gap:12px;box-shadow:0 8px 32px rgba(0,0,0,.5);z-index:200;max-width:calc(100vw - 40px);}
 .install-prompt.show{display:flex;animation:slideUp .3s ease;}
 @keyframes slideUp{from{transform:translateX(-50%) translateY(100px);opacity:0;}to{transform:translateX(-50%) translateY(0);opacity:1;}}
-.install-prompt .install-icon{width:48px;height:48px;border-radius:12px;flex-shrink:0;}
+.install-prompt .install-icon{width:48px;height:48px;border-radius:12px;}
 .install-prompt .install-text{flex:1;}
 .install-prompt .install-text h4{font-size:14px;font-weight:700;margin-bottom:2px;}
 .install-prompt .install-text p{font-size:12px;color:var(--text-muted);}
-.install-prompt .install-btn{
-  padding:10px 16px;background:var(--red);color:#fff;
-  border-radius:10px;font-size:13px;font-weight:700;
-  transition:background .2s;
-}
-.install-prompt .install-btn:active{background:var(--red-bright);}
-.install-prompt .install-close{
-  width:32px;height:32px;border-radius:8px;
-  display:flex;align-items:center;justify-content:center;
-  color:var(--text-muted);font-size:18px;
+.install-prompt .install-btn{padding:10px 16px;background:var(--red);color:#fff;border-radius:10px;font-size:13px;font-weight:700;}
+.install-prompt .install-close{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:18px;}
+
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:200;backdrop-filter:blur(12px);padding:24px;}
+.modal.active{display:flex;animation:fadeIn .3s;}
+.modal-card{background:var(--bg-2);border-radius:20px;padding:24px;max-width:360px;width:100%;box-shadow:0 24px 64px rgba(0,0,0,.7);display:flex;flex-direction:column;gap:12px;}
+.modal-card h3{font-size:18px;font-weight:800;text-align:center;}
+.modal-card input[type="text"]{width:100%;padding:12px 14px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:14px;font-family:inherit;}
+.modal-card input[type="text"]:focus{outline:none;border-color:var(--red);}
+.modal-actions{display:flex;gap:8px;margin-top:4px;}
+.modal-actions .btn{flex:1;padding:12px;font-size:12px;}
+
+@media (max-height:640px){
+  .menu-title{font-size:44px;letter-spacing:8px;}
+  .menu-subtitle{margin-bottom:28px;}
+  .dpad{width:clamp(140px,40vw,160px);height:clamp(140px,40vw,160px);}
 }
 </style>
 </head>
@@ -277,32 +263,32 @@ button{font-family:inherit;border:none;cursor:pointer;background:none;color:inhe
 <div id="screen-menu" class="screen">
   <div class="menu-bg"><canvas id="menu-bg-canvas"></canvas></div>
   <div class="menu-content">
-  
     <div class="game-title-wrapper">
       <div class="menu-title">PULSE</div>
       <div class="ecg-line"></div>
     </div>
     <div class="menu-subtitle">Сердце бьётся в такт</div>
     <div class="menu-buttons">
-      <button class="btn btn-primary" id="btn-play">Продолжить</button>
-      <button class="btn btn-secondary" id="btn-levels">Уровни</button>
-      <button class="btn btn-secondary" id="btn-settings">Настройки</button>
+      <button class="btn btn-primary" id="btn-play"><i class="fa-solid fa-play"></i> Продолжить</button>
+      <button class="btn btn-secondary" id="btn-levels"><i class="fa-solid fa-layer-group"></i> Уровни</button>
+      <button class="btn btn-secondary" id="btn-editor"><i class="fa-solid fa-pen-ruler"></i> Редактор</button>
+      <button class="btn btn-secondary" id="btn-settings"><i class="fa-solid fa-gear"></i> Настройки</button>
     </div>
   </div>
-  <div class="menu-footer">DaniloSivukha · v1.2 · 2026</div>
+  <div class="menu-footer">DaniloSivukha · v1.3 · 2026</div>
 </div>
 
 <div id="screen-levels" class="screen">
-  <div class="levels-header">
-    <button class="levels-back" id="btn-levels-back">←</button>
+  <div class="top-bar">
+    <button class="icon-btn" id="btn-levels-back"><i class="fa-solid fa-arrow-left"></i></button>
     <h2>Уровни</h2>
   </div>
   <div class="levels-wrap" id="levels-wrap"></div>
 </div>
 
 <div id="screen-settings" class="screen">
-  <div class="settings-header">
-    <button class="settings-back" id="btn-settings-back">←</button>
+  <div class="top-bar">
+    <button class="icon-btn" id="btn-settings-back"><i class="fa-solid fa-arrow-left"></i></button>
     <h2>Настройки</h2>
   </div>
   <div class="settings-scroll">
@@ -311,27 +297,17 @@ button{font-family:inherit;border:none;cursor:pointer;background:none;color:inhe
       <div class="settings-card">
         <div class="setting-item">
           <div class="setting-item-left">
-            <div class="setting-icon">🔊</div>
-            <div class="setting-text">
-              <div class="setting-label">Звуковые эффекты</div>
-            </div>
+            <div class="setting-icon"><i class="fa-solid fa-volume-high"></i></div>
+            <div class="setting-text"><div class="setting-label">Звуковые эффекты</div></div>
           </div>
-          <label class="toggle">
-            <input type="checkbox" id="toggle-sound" checked>
-            <span class="toggle-slider"></span>
-          </label>
+          <label class="toggle"><input type="checkbox" id="toggle-sound" checked><span class="toggle-slider"></span></label>
         </div>
         <div class="setting-item">
           <div class="setting-item-left">
-            <div class="setting-icon">📳</div>
-            <div class="setting-text">
-              <div class="setting-label">Вибрация</div>
-            </div>
+            <div class="setting-icon"><i class="fa-solid fa-vibrate"></i></div>
+            <div class="setting-text"><div class="setting-label">Вибрация</div></div>
           </div>
-          <label class="toggle">
-            <input type="checkbox" id="toggle-vibration" checked>
-            <span class="toggle-slider"></span>
-          </label>
+          <label class="toggle"><input type="checkbox" id="toggle-vibration" checked><span class="toggle-slider"></span></label>
         </div>
       </div>
     </div>
@@ -340,7 +316,7 @@ button{font-family:inherit;border:none;cursor:pointer;background:none;color:inhe
       <div class="settings-card">
         <div class="setting-item">
           <div class="setting-item-left">
-            <div class="setting-icon">🎯</div>
+            <div class="setting-icon"><i class="fa-solid fa-crosshairs"></i></div>
             <div class="setting-text">
               <div class="setting-label">Сложность</div>
               <div class="setting-sublabel">Влияет на пульс и врага</div>
@@ -356,29 +332,23 @@ button{font-family:inherit;border:none;cursor:pointer;background:none;color:inhe
       <div class="settings-card">
         <div class="setting-item">
           <div class="setting-item-left">
-            <div class="setting-icon">💡</div>
+            <div class="setting-icon"><i class="fa-solid fa-lightbulb"></i></div>
             <div class="setting-text">
               <div class="setting-label">Подсказки ходов</div>
               <div class="setting-sublabel">Подсвечивать клетки</div>
             </div>
           </div>
-          <label class="toggle">
-            <input type="checkbox" id="toggle-hints" checked>
-            <span class="toggle-slider"></span>
-          </label>
+          <label class="toggle"><input type="checkbox" id="toggle-hints" checked><span class="toggle-slider"></span></label>
         </div>
         <div class="setting-item">
           <div class="setting-item-left">
-            <div class="setting-icon">✨</div>
+            <div class="setting-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
             <div class="setting-text">
               <div class="setting-label">Частицы</div>
               <div class="setting-sublabel">Эффекты при подборе</div>
             </div>
           </div>
-          <label class="toggle">
-            <input type="checkbox" id="toggle-particles" checked>
-            <span class="toggle-slider"></span>
-          </label>
+          <label class="toggle"><input type="checkbox" id="toggle-particles" checked><span class="toggle-slider"></span></label>
         </div>
       </div>
     </div>
@@ -387,26 +357,25 @@ button{font-family:inherit;border:none;cursor:pointer;background:none;color:inhe
       <div class="settings-card">
         <div class="setting-item">
           <div class="setting-item-left">
-            <div class="setting-icon">♿</div>
+            <div class="setting-icon"><i class="fa-solid fa-circle-half-stroke"></i></div>
             <div class="setting-text">
               <div class="setting-label">Высокий контраст</div>
               <div class="setting-sublabel">Ярче цвета</div>
             </div>
           </div>
-          <label class="toggle">
-            <input type="checkbox" id="toggle-contrast">
-            <span class="toggle-slider"></span>
-          </label>
+          <label class="toggle"><input type="checkbox" id="toggle-contrast"><span class="toggle-slider"></span></label>
         </div>
       </div>
     </div>
-    <button class="danger-btn" id="btn-reset">Сбросить прогресс</button>
+    <button class="danger-btn" id="btn-reset"><i class="fa-solid fa-trash"></i> Сбросить прогресс</button>
     <div class="info-card">
-      <div class="info-logo"><img src="logo.png" alt="DS" class="dev-logo-img" onerror="this.style.display='none'">
-</div>
+      <div class="info-logo">
+        <img src="logo.png" alt="DS" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=\'info-logo-fallback\'>DS</div>'">
+      </div>
       <h3>DaniloSivukha</h3>
-      <div class="version">PULSE · v1.2 · 2026</div>
-      <p>Медитативная головоломка о балансе пульса. Каждый шаг — жизнь. <b>60 уровней</b>, 3 уровня сложности, звёзды за мастерство.</p>
+      <div class="version">PULSE · v1.3 · 2026</div>
+      <p>Медитативная головоломка о балансе пульса. Каждый шаг — жизнь. <b>80 уровней</b>, 3 уровня сложности, звёзды за мастерство.</p>
+      <p style="margin-top:8px;"><i class="fa-brands fa-github"></i> <a href="https://github.com/DaniloSivukha/" target="_blank" rel="noopener">github.com/DaniloSivukha</a></p>
     </div>
   </div>
 </div>
@@ -415,15 +384,21 @@ button{font-family:inherit;border:none;cursor:pointer;background:none;color:inhe
   <div class="game-top">
     <div class="game-top-row">
       <div class="game-meta">
-        <button class="levels-back" id="btn-game-back" style="width:32px;height:32px;font-size:16px;">←</button>
+        <button class="icon-btn" id="btn-game-pause" style="width:36px;height:36px;font-size:16px;"><i class="fa-solid fa-pause"></i></button>
         <div class="game-lvl">
           <div class="game-lvl-label">Уровень</div>
           <div class="game-lvl-num" id="game-lvl-num">1</div>
         </div>
       </div>
-      <div class="game-hearts">
-        <div class="game-hearts-label">Сердца</div>
-        <div class="game-hearts-val" id="game-hearts">0/0</div>
+      <div class="game-stats">
+        <div class="game-stat">
+          <div class="game-stat-label">Сердца</div>
+          <div class="game-stat-val hearts" id="game-hearts">0/0</div>
+        </div>
+        <div class="game-stat">
+          <div class="game-stat-label">Время</div>
+          <div class="game-stat-val time" id="game-time">0:00</div>
+        </div>
       </div>
     </div>
   </div>
@@ -438,17 +413,59 @@ button{font-family:inherit;border:none;cursor:pointer;background:none;color:inhe
   </div>
   <div class="controls">
     <div class="dpad">
-      <button class="dpad-btn dpad-up" data-dir="up">▲</button>
-      <button class="dpad-btn dpad-left" data-dir="left">◀</button>
-      <button class="dpad-btn dpad-right" data-dir="right">▶</button>
-      <button class="dpad-btn dpad-down" data-dir="down">▼</button>
+      <button class="dpad-btn dpad-up" data-dir="up"><i class="fa-solid fa-chevron-up"></i></button>
+      <button class="dpad-btn dpad-left" data-dir="left"><i class="fa-solid fa-chevron-left"></i></button>
+      <button class="dpad-btn dpad-right" data-dir="right"><i class="fa-solid fa-chevron-right"></i></button>
+      <button class="dpad-btn dpad-down" data-dir="down"><i class="fa-solid fa-chevron-down"></i></button>
     </div>
   </div>
 </div>
 
+<div id="screen-editor" class="screen">
+  <div class="top-bar">
+    <button class="icon-btn" id="btn-editor-back"><i class="fa-solid fa-arrow-left"></i></button>
+    <h2>Редактор уровней</h2>
+  </div>
+  <div class="editor-wrap">
+    <div class="editor-size-control">
+      <button id="editor-size-dec">−</button>
+      <span id="editor-size-label">5×5</span>
+      <button id="editor-size-inc">+</button>
+    </div>
+    <div class="editor-canvas-wrap">
+      <canvas id="editor-canvas"></canvas>
+    </div>
+    <div class="editor-tools">
+      <button class="editor-tool active" data-tool="empty"><i class="fa-regular fa-square"></i>Пусто</button>
+      <button class="editor-tool" data-tool="wall"><i class="fa-solid fa-cube"></i>Стена</button>
+      <button class="editor-tool" data-tool="heart"><i class="fa-solid fa-heart"></i>Сердце</button>
+      <button class="editor-tool" data-tool="spike"><i class="fa-solid fa-triangle-exclamation"></i>Шип</button>
+      <button class="editor-tool" data-tool="start"><i class="fa-solid fa-person"></i>Старт</button>
+      <button class="editor-tool" data-tool="exit"><i class="fa-solid fa-flag-checkered"></i>Выход</button>
+      <button class="editor-tool" data-tool="clot"><i class="fa-solid fa-ghost"></i>Враг</button>
+      <button class="editor-tool" data-tool="erase"><i class="fa-solid fa-eraser"></i>Ластик</button>
+    </div>
+    <div class="editor-actions">
+      <button class="btn btn-secondary" id="btn-editor-test"><i class="fa-solid fa-play"></i> Тест</button>
+      <button class="btn btn-secondary" id="btn-editor-save"><i class="fa-solid fa-floppy-disk"></i> Сохранить</button>
+      <button class="btn btn-secondary" id="btn-editor-export"><i class="fa-solid fa-file-export"></i> Экспорт</button>
+      <button class="btn btn-secondary" id="btn-editor-import"><i class="fa-solid fa-file-import"></i> Импорт</button>
+      <button class="btn btn-secondary" id="btn-editor-clear" style="grid-column:span 2;"><i class="fa-solid fa-broom"></i> Очистить</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-library" class="screen">
+  <div class="top-bar">
+    <button class="icon-btn" id="btn-library-back"><i class="fa-solid fa-arrow-left"></i></button>
+    <h2>Мои уровни</h2>
+  </div>
+  <div class="library-wrap" id="library-wrap"></div>
+</div>
+
 <div id="overlay-win" class="overlay">
   <div class="overlay-card">
-    <div class="overlay-icon">🔴</div>
+    <div class="overlay-icon"><i class="fa-solid fa-heart-pulse" style="color:var(--red-bright);"></i></div>
     <h2 id="win-title">Уровень пройден</h2>
     <div class="stars-row">
       <span class="star" id="star-1">★</span>
@@ -458,19 +475,41 @@ button{font-family:inherit;border:none;cursor:pointer;background:none;color:inhe
     <div class="overlay-stats">
       <div>Пульс<b id="win-pulse">0</b></div>
       <div>Сердца<b id="win-hearts">0/0</b></div>
+      <div>Время<b id="win-time">0:00</b></div>
     </div>
     <button class="btn btn-primary" id="btn-next">Дальше</button>
-    <button class="btn btn-secondary" id="btn-win-levels">К уровням</button>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-secondary" id="btn-retry-win" style="flex:1;"><i class="fa-solid fa-rotate-right"></i> Заново</button>
+      <button class="btn btn-secondary" id="btn-win-menu" style="flex:1;"><i class="fa-solid fa-house"></i> В меню</button>
+    </div>
   </div>
 </div>
 
 <div id="overlay-lose" class="overlay">
   <div class="overlay-card">
-    <div class="overlay-icon">💀</div>
+    <div class="overlay-icon"><i class="fa-solid fa-skull" style="color:var(--text-muted);"></i></div>
     <h2>Сердце остановилось</h2>
     <p id="lose-reason">Пульс упал до нуля</p>
-    <button class="btn btn-primary" id="btn-retry">Ещё раз</button>
-    <button class="btn btn-secondary" id="btn-lose-levels">К уровням</button>
+    <div class="overlay-stats" style="grid-template-columns:repeat(2,1fr);">
+      <div>Пульс<b id="lose-pulse">0</b></div>
+      <div>Время<b id="lose-time">0:00</b></div>
+    </div>
+    <button class="btn btn-primary" id="btn-retry"><i class="fa-solid fa-rotate-right"></i> Ещё раз</button>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-secondary" id="btn-lose-menu" style="flex:1;"><i class="fa-solid fa-house"></i> В меню</button>
+      <button class="btn btn-secondary" id="btn-lose-levels" style="flex:1;"><i class="fa-solid fa-layer-group"></i> Уровни</button>
+    </div>
+  </div>
+</div>
+
+<div id="overlay-pause" class="overlay">
+  <div class="overlay-card">
+    <div class="overlay-icon"><i class="fa-solid fa-pause" style="color:var(--amber);"></i></div>
+    <h2>Пауза</h2>
+    <p id="pause-time">Время: 0:00</p>
+    <button class="btn btn-primary" id="btn-resume"><i class="fa-solid fa-play"></i> Продолжить</button>
+    <button class="btn btn-secondary" id="btn-retry-pause"><i class="fa-solid fa-rotate-right"></i> Заново</button>
+    <button class="btn btn-secondary" id="btn-pause-menu"><i class="fa-solid fa-house"></i> В меню</button>
   </div>
 </div>
 
@@ -482,22 +521,34 @@ button{font-family:inherit;border:none;cursor:pointer;background:none;color:inhe
 
 <div id="toast" class="toast"></div>
 
-<!-- PWA Install Prompt -->
 <div class="install-prompt" id="install-prompt">
-  <img src="pulse-logo.png" alt="PULSE" class="install-icon">
+  <img src="pulse-logo.png" alt="PULSE" class="install-icon" onerror="this.style.display='none'">
   <div class="install-text">
     <h4>Установить PULSE</h4>
     <p>Добавить на главный экран</p>
   </div>
   <button class="install-btn" id="btn-install">Установить</button>
-  <button class="install-close" id="btn-install-close">✕</button>
+  <button class="install-close" id="btn-install-close"><i class="fa-solid fa-xmark"></i></button>
 </div>
+
+<div class="modal" id="modal-save">
+  <div class="modal-card">
+    <h3>Сохранить уровень</h3>
+    <input type="text" id="modal-save-name" placeholder="Название уровня" maxlength="40">
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="modal-save-cancel">Отмена</button>
+      <button class="btn btn-primary" id="modal-save-ok">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="file-import" accept=".plvl,.json" style="display:none;">
 
 <script>
 (function(){
 'use strict';
 
-const TOTAL_LEVELS = 60;
+const TOTAL_LEVELS = 80;
 const MAX_PULSE = 100;
 
 const DIFFICULTY = {
@@ -506,45 +557,42 @@ const DIFFICULTY = {
   hard:   { name:'Сложно', moveCost:13, heartBonus:20, spikeDamage:27, clotDamage:40, clotSpeedMult:0.75, startPulse:100 }
 };
 
+const CHAPTERS = [
+  { name: 'Пролог', range: [1, 5], color: '#4ADE80', icon: 'fa-seedling' },
+  { name: 'Пробуждение', range: [6, 15], color: '#60A5FA', icon: 'fa-sun' },
+  { name: 'Давление', range: [16, 30], color: '#F0A050', icon: 'fa-bolt' },
+  { name: 'Разлом', range: [31, 45], color: '#A78BFA', icon: 'fa-mountain-sun' },
+  { name: 'Бездна', range: [46, 65], color: '#FF5C6B', icon: 'fa-skull' },
+  { name: 'Финал', range: [66, 80], color: '#FFC857', icon: 'fa-crown' }
+];
+
 const S = {
   screen: 'screen-loading',
   currentLevel: 1,
   maxUnlocked: 1,
-  completed: {},          
-  settings: {
-    sound: true,
-    vibration: true,
-    difficulty: 'normal',
-    hints: true,
-    particles: true,
-    highContrast: false
-  },
-  grid: [],
-  size: 3,
-  player: { x: 0, y: 0 },
-  playerVisual: { x: 0, y: 0 },
-  pulse: MAX_PULSE,
-  heartsTotal: 0,
-  heartsCollected: 0,
-  gameState: 'idle',      
-  gameActive: false,
-  clot: null,
-  particles: [],
-  floaters: [],
-  shakeTime: 0,
-  animTime: 0,
-  moveCount: 0,
-  spikeHits: 0
+  completed: {},
+  customLevels: [],
+  settings: { sound: true, vibration: true, difficulty: 'normal', hints: true, particles: true, highContrast: false },
+  grid: [], size: 3, player: { x: 0, y: 0 }, playerVisual: { x: 0, y: 0 },
+  pulse: MAX_PULSE, heartsTotal: 0, heartsCollected: 0,
+  gameState: 'idle', gameActive: false, clot: null,
+  particles: [], floaters: [], shakeTime: 0, animTime: 0,
+  moveCount: 0, spikeHits: 0, levelStartTime: 0, levelElapsed: 0,
+  isCustomLevel: false
 };
 
 const $ = id => document.getElementById(id);
 const clamp = (v,a,b) => v < a ? a : v > b ? b : v;
 
+function formatTime(sec){
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return m + ':' + (s < 10 ? '0' : '') + s;
+}
+
 let audioCtx = null;
 function initAudio(){
-  if (!audioCtx){
-    try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){}
-  }
+  if (!audioCtx){ try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} }
   if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
 }
 function tone(freq, dur, type='sine', vol=0.08, delay=0){
@@ -553,8 +601,7 @@ function tone(freq, dur, type='sine', vol=0.08, delay=0){
     const o = audioCtx.createOscillator();
     const g = audioCtx.createGain();
     const now = audioCtx.currentTime + delay;
-    o.type = type;
-    o.frequency.value = freq;
+    o.type = type; o.frequency.value = freq;
     g.gain.setValueAtTime(0, now);
     g.gain.linearRampToValueAtTime(vol, now + 0.01);
     g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
@@ -576,33 +623,27 @@ function vibrate(p){ if (S.settings.vibration && navigator.vibrate){ try { navig
 
 let toastTimer = null;
 function toast(msg){
-  const t = $('toast');
-  if (!t) return;
-  t.textContent = msg;
-  t.classList.add('show');
+  const t = $('toast'); if (!t) return;
+  t.textContent = msg; t.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
 }
 
 function goTo(id){
   document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
-  const el = $(id);
-  if (!el) return;
+  const el = $(id); if (!el) return;
   el.classList.add('active');
   S.screen = id;
   S.gameActive = (id === 'screen-game');
-  if (S.gameActive){
-    requestAnimationFrame(() => requestAnimationFrame(fitCanvas));
-  }
+  if (S.gameActive) requestAnimationFrame(() => requestAnimationFrame(fitCanvas));
 }
 
-const SAVE_KEY = 'pulse_ds_v3_5';
+const SAVE_KEY = 'pulse_ds_v1_3';
 function saveProgress(){
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify({
-      maxUnlocked: S.maxUnlocked,
-      completed: S.completed,
-      settings: S.settings
+      maxUnlocked: S.maxUnlocked, completed: S.completed,
+      customLevels: S.customLevels, settings: S.settings
     }));
   } catch(e){}
 }
@@ -611,12 +652,9 @@ function loadProgress(){
     const raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return;
     const d = JSON.parse(raw);
-    if (typeof d.maxUnlocked === 'number' && d.maxUnlocked >= 1 && d.maxUnlocked <= TOTAL_LEVELS){
-      S.maxUnlocked = d.maxUnlocked;
-    }
-    if (d.completed && typeof d.completed === 'object'){
-      S.completed = d.completed;
-    }
+    if (typeof d.maxUnlocked === 'number' && d.maxUnlocked >= 1 && d.maxUnlocked <= TOTAL_LEVELS) S.maxUnlocked = d.maxUnlocked;
+    if (d.completed && typeof d.completed === 'object') S.completed = d.completed;
+    if (Array.isArray(d.customLevels)) S.customLevels = d.customLevels;
     if (d.settings && typeof d.settings === 'object'){
       Object.keys(S.settings).forEach(k => {
         if (typeof d.settings[k] === typeof S.settings[k]) S.settings[k] = d.settings[k];
@@ -642,29 +680,213 @@ function shuffle(arr, rand){
   return arr;
 }
 
+// ============ УЛУЧШЕННАЯ ГЕНЕРАЦИЯ УРОВНЕЙ ============
 function levelSize(lvl){
   if (lvl <= 5) return 3;
   if (lvl <= 15) return 4;
   if (lvl <= 30) return 5;
   if (lvl <= 45) return 6;
-  if (lvl <= 55) return 7;
+  if (lvl <= 65) return 7;
   return 8;
 }
-function wallDensity(lvl){ return Math.min(0.28, 0.10 + lvl * 0.003); }
-function spikeCount(lvl){
-  if (lvl < 4) return 0;
-  return Math.min(8, Math.floor((lvl - 3) / 5));
-}
-function heartCount(lvl){
+
+function generateLevel(lvl){
   const size = levelSize(lvl);
-  const total = size * size;
-  return Math.max(2, Math.floor(total * 0.18));
+  const rand = seededRandom(lvl * 7919 + 1013);
+  
+  // Создаём пустую сетку
+  const grid = [];
+  for (let y = 0; y < size; y++){
+    grid[y] = [];
+    for (let x = 0; x < size; x++){
+      grid[y][x] = { wall: false, heart: false, spike: false, exit: false, clot: false };
+    }
+  }
+  
+  // Старт всегда в (0,0), выход в (size-1, size-1)
+  grid[0][0].wall = false;
+  grid[size-1][size-1].wall = false;
+  grid[size-1][size-1].exit = true;
+  
+  // Шаг 1: Генерируем основной "коридор" от старта к выходу
+  // Используем случайный путь с предпочтением движения вправо/вниз
+  const mainPath = generateMainPath(size, rand);
+  mainPath.forEach(p => { grid[p.y][p.x].wall = false; });
+  
+  // Шаг 2: Добавляем дополнительные открытые клетки для разнообразия
+  // Но не слишком много, чтобы уровень оставался интересным
+  const openness = 0.35 + (lvl / TOTAL_LEVELS) * 0.15; // 35-50% клеток открыты
+  for (let y = 0; y < size; y++){
+    for (let x = 0; x < size; x++){
+      if (grid[y][x].wall && rand() < openness * 0.3){
+        grid[y][x].wall = false;
+      }
+    }
+  }
+  
+  // Шаг 3: Проверяем связность — все открытые клетки должны быть достижимы
+  const reachable = bfsReach(grid, 0, 0);
+  for (let y = 0; y < size; y++){
+    for (let x = 0; x < size; x++){
+      if (!grid[y][x].wall && !reachable[y][x]){
+        grid[y][x].wall = true; // Изолированные клетки делаем стенами
+      }
+    }
+  }
+  
+  // Шаг 4: Находим кратчайший путь (это "золотая дорожка")
+  const shortestPath = findShortestPath(grid, 0, 0, size-1, size-1);
+  if (!shortestPath || shortestPath.length < 3){
+    // Если путь слишком короткий — добавляем обход
+    carveAdditionalPath(grid, size, rand);
+  }
+  const pathSet = new Set(shortestPath.map(p => p.y * size + p.x));
+  
+  // Шаг 5: Размещаем сердца ТОЛЬКО на достижимых клетках, не на шипах
+  // Стратегия: сердца должны быть на пути или рядом с ним
+  const heartCount = Math.max(2, Math.floor(size * size * 0.15));
+  const heartCandidates = [];
+  
+  // Кандидаты: клетки на кратчайшем пути (кроме старта и выхода)
+  for (const p of shortestPath){
+    if ((p.x === 0 && p.y === 0) || (p.x === size-1 && p.y === size-1)) continue;
+    heartCandidates.push({x: p.x, y: p.y, priority: 2});
+  }
+  
+  // Кандидаты: клетки рядом с путём (на расстоянии 1)
+  const nearPath = new Set();
+  for (const p of shortestPath){
+    for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+      const nx = p.x + dx, ny = p.y + dy;
+      if (nx >= 0 && nx < size && ny >= 0 && ny < size && !grid[ny][nx].wall){
+        const key = ny * size + nx;
+        if (!pathSet.has(key) && !nearPath.has(key)){
+          nearPath.add(key);
+          heartCandidates.push({x: nx, y: ny, priority: 1});
+        }
+      }
+    }
+  }
+  
+  // Сортируем по приоритету и перемешиваем
+  heartCandidates.sort((a, b) => b.priority - a.priority);
+  shuffle(heartCandidates, rand);
+  
+  let heartsPlaced = 0;
+  const placedHearts = new Set();
+  for (const c of heartCandidates){
+    if (heartsPlaced >= heartCount) break;
+    const key = c.y * size + c.x;
+    if (placedHearts.has(key)) continue;
+    if (grid[c.y][c.x].wall) continue;
+    grid[c.y][c.x].heart = true;
+    placedHearts.add(key);
+    heartsPlaced++;
+  }
+  
+  // Шаг 6: Размещаем шипы — НИКОГДА на кратчайшем пути
+  // Шипы только на "обходных" клетках, чтобы игрок мог их избежать
+  const spikeCount = Math.min(Math.floor((lvl - 2) / 4), Math.floor(size * size * 0.12));
+  const spikeCandidates = [];
+  for (let y = 0; y < size; y++){
+    for (let x = 0; x < size; x++){
+      if (grid[y][x].wall) continue;
+      if ((x === 0 && y === 0) || (x === size-1 && y === size-1)) continue;
+      if (grid[y][x].heart) continue;
+      if (pathSet.has(y * size + x)) continue; // Не на главном пути
+      spikeCandidates.push({x, y});
+    }
+  }
+  shuffle(spikeCandidates, rand);
+  
+  let spikesPlaced = 0;
+  for (const c of spikeCandidates){
+    if (spikesPlaced >= spikeCount) break;
+    // Проверяем, что шип не блокирует единственный путь к сердцу
+    if (!wouldBlockHeart(grid, c.x, c.y, size, placedHearts, pathSet)){
+      grid[c.y][c.x].spike = true;
+      spikesPlaced++;
+    }
+  }
+  
+  // Шаг 7: Враг (сгусток) — только на уровнях >= 8
+  if (lvl >= 8){
+    // Размещаем врага как можно дальше от игрока
+    const far = findFarthest(grid, 0, 0);
+    if (far.d > 3){
+      grid[far.y][far.x].clot = true;
+    }
+  }
+  
+  return grid;
 }
-function hasClot(lvl){ return lvl >= 8; }
-function clotSpeed(lvl){
-  let base = 2.5 - lvl * 0.015;
-  base = Math.max(1.3, base);
-  return base * DIFFICULTY[S.settings.difficulty].clotSpeedMult;
+
+function generateMainPath(size, rand){
+  const path = [{x: 0, y: 0}];
+  let x = 0, y = 0;
+  while (x < size - 1 || y < size - 1){
+    const canR = x < size - 1;
+    const canD = y < size - 1;
+    // Добавляем случайные отклонения для интересности
+    const canU = y > 0 && rand() < 0.15 && path.length > 2;
+    const canL = x > 0 && rand() < 0.15 && path.length > 2;
+    
+    const moves = [];
+    if (canR) moves.push({x: x+1, y: y});
+    if (canD) moves.push({x: x, y: y+1});
+    if (canU) moves.push({x: x, y: y-1});
+    if (canL) moves.push({x: x-1, y: y});
+    
+    // Предпочитаем движение к цели
+    const best = moves.filter(m => (size-1-m.x) + (size-1-m.y) < (size-1-x) + (size-1-y));
+    const chosen = (best.length > 0 && rand() < 0.7) ? best[Math.floor(rand() * best.length)] : moves[Math.floor(rand() * moves.length)];
+    
+    x = chosen.x; y = chosen.y;
+    // Проверяем, не возвращаемся ли назад
+    const alreadyInPath = path.some(p => p.x === x && p.y === y);
+    if (!alreadyInPath) path.push({x, y});
+    else {
+      // Если застряли — просто двигаемся вперёд
+      if (x < size - 1) x++;
+      else if (y < size - 1) y++;
+      path.push({x, y});
+    }
+  }
+  return path;
+}
+
+function carveAdditionalPath(grid, size, rand){
+  // Добавляем альтернативные пути
+  for (let i = 0; i < 3; i++){
+    let x = Math.floor(rand() * size);
+    let y = Math.floor(rand() * size);
+    grid[y][x].wall = false;
+    for (let step = 0; step < size; step++){
+      const moves = [];
+      if (x > 0 && !grid[y][x-1].wall) moves.push({x: x-1, y});
+      if (x < size-1 && !grid[y][x+1].wall) moves.push({x: x+1, y});
+      if (y > 0 && !grid[y-1][x].wall) moves.push({x, y: y-1});
+      if (y < size-1 && !grid[y+1][x].wall) moves.push({x, y: y+1});
+      if (moves.length === 0) break;
+      const m = moves[Math.floor(rand() * moves.length)];
+      x = m.x; y = m.y;
+      grid[y][x].wall = false;
+    }
+  }
+}
+
+function wouldBlockHeart(grid, sx, sy, size, hearts, pathSet){
+  // Проверяем, не блокирует ли размещение шипа доступ к сердцу
+  for (const key of hearts){
+    const hx = key % size;
+    const hy = Math.floor(key / size);
+    // Временно ставим стену
+    grid[sy][sx].wall = true;
+    const reachable = bfsReach(grid, 0, 0);
+    grid[sy][sx].wall = false;
+    if (!reachable[hy][hx]) return true;
+  }
+  return false;
 }
 
 function bfsReach(grid, sx, sy){
@@ -684,7 +906,7 @@ function bfsReach(grid, sx, sy){
   }
   return vis;
 }
-function hasPath(grid, sx, sy, ex, ey){ return bfsReach(grid, sx, sy)[ey][ex]; }
+
 function findShortestPath(grid, sx, sy, ex, ey){
   const n = grid.length;
   const vis = Array.from({length: n}, () => new Array(n).fill(false));
@@ -716,17 +938,7 @@ function findShortestPath(grid, sx, sy, ex, ey){
   path.push({x: sx, y: sy});
   return path.reverse();
 }
-function carvePath(grid, sx, sy, ex, ey, rand){
-  let x = sx, y = sy;
-  grid[y][x].wall = false;
-  while (x < ex || y < ey){
-    const canR = x < ex, canD = y < ey;
-    if (canR && canD){ if (rand() < 0.5) x++; else y++; } 
-    else if (canR) x++;
-    else y++;
-    grid[y][x].wall = false;
-  }
-}
+
 function findFarthest(grid, sx, sy){
   const n = grid.length;
   const dist = Array.from({length: n}, () => new Array(n).fill(-1));
@@ -747,69 +959,13 @@ function findFarthest(grid, sx, sy){
   return best;
 }
 
-function generateLevel(lvl){
-  const size = levelSize(lvl);
-  const rand = seededRandom(lvl * 7919 + 1013);
-  const grid = [];
-  for (let y = 0; y < size; y++){
-    grid[y] = [];
-    for (let x = 0; x < size; x++){
-      grid[y][x] = { wall: false, heart: false, spike: false, exit: false };
-    }
-  }
-  const density = wallDensity(lvl);
-  for (let y = 0; y < size; y++){
-    for (let x = 0; x < size; x++){
-      if ((x === 0 && y === 0) || (x === size-1 && y === size-1)) continue;
-      if (rand() < density) grid[y][x].wall = true;
-    }
-  }
-  grid[0][0].wall = false;
-  grid[size-1][size-1].wall = false;
-  if (!hasPath(grid, 0, 0, size-1, size-1)){
-    carvePath(grid, 0, 0, size-1, size-1, rand);
-  }
-  const reach = bfsReach(grid, 0, 0);
-  for (let y = 0; y < size; y++){
-    for (let x = 0; x < size; x++){
-      if (!reach[y][x]) grid[y][x].wall = true;
-    }
-  }
-  grid[size-1][size-1].wall = false;
-  grid[size-1][size-1].exit = true;
-  const shortest = findShortestPath(grid, 0, 0, size-1, size-1) || [];
-  const pathSet = new Set(shortest.map(p => p.y * size + p.x));
-  const free = [];
-  for (let y = 0; y < size; y++){
-    for (let x = 0; x < size; x++){
-      if (grid[y][x].wall) continue;
-      if (x === 0 && y === 0) continue;
-      if (x === size-1 && y === size-1) continue;
-      free.push({x, y});
-    }
-  }
-  shuffle(free, rand);
-  const spikes = spikeCount(lvl);
-  let sPlaced = 0;
-  for (const c of free){
-    if (sPlaced >= spikes) break;
-    if (pathSet.has(c.y * size + c.x)) continue;
-    if (grid[c.y][c.x].spike) continue;
-    grid[c.y][c.x].spike = true;
-    sPlaced++;
-  }
-  const hearts = heartCount(lvl);
-  let hPlaced = 0;
-  for (const c of free){
-    if (hPlaced >= hearts) break;
-    if (grid[c.y][c.x].spike) continue;
-    if (grid[c.y][c.x].heart) continue;
-    grid[c.y][c.x].heart = true;
-    hPlaced++;
-  }
-  return grid;
+function clotSpeed(lvl){
+  let base = 2.5 - lvl * 0.015;
+  base = Math.max(1.3, base);
+  return base * DIFFICULTY[S.settings.difficulty].clotSpeedMult;
 }
 
+// ============ CANVAS ============
 let canvas, ctx;
 let canvasSize = 300;
 let cellSize = 100;
@@ -845,18 +1001,32 @@ function fitCanvas(){
 window.addEventListener('resize', () => setTimeout(fitCanvas, 80));
 window.addEventListener('orientationchange', () => setTimeout(fitCanvas, 250));
 
+// ============ START LEVEL ============
 let startLock = false;
-async function startLevel(lvl){
+async function startLevel(lvl, customData){
   if (startLock) return;
   startLock = true;
+  
   $('overlay-win').classList.remove('active');
   $('overlay-lose').classList.remove('active');
-  $('ll-num').textContent = lvl;
+  $('overlay-pause').classList.remove('active');
+  
+  S.isCustomLevel = !!customData;
+  $('ll-num').textContent = customData ? '★' : lvl;
   $('level-loading').classList.add('active');
+  
   await new Promise(r => setTimeout(r, 450));
-  S.currentLevel = lvl;
-  S.grid = generateLevel(lvl);
-  S.size = S.grid.length;
+  
+  if (customData){
+    S.currentLevel = -1;
+    S.grid = customData.grid;
+    S.size = S.grid.length;
+  } else {
+    S.currentLevel = lvl;
+    S.grid = generateLevel(lvl);
+    S.size = S.grid.length;
+  }
+  
   S.player = { x: 0, y: 0 };
   S.pulse = DIFFICULTY[S.settings.difficulty].startPulse;
   S.gameState = 'playing';
@@ -868,23 +1038,31 @@ async function startLevel(lvl){
   S.heartsCollected = 0;
   S.heartsTotal = 0;
   S.clot = null;
-  for (let y = 0; y < S.size; y++)
-    for (let x = 0; x < S.size; x++)
+  S.levelStartTime = Date.now();
+  S.levelElapsed = 0;
+  
+  for (let y = 0; y < S.size; y++){
+    for (let x = 0; x < S.size; x++){
       if (S.grid[y][x].heart) S.heartsTotal++;
-  if (hasClot(lvl)){
-    const far = findFarthest(S.grid, 0, 0);
-    S.clot = {
-      x: far.x, y: far.y,
-      vx: 0, vy: 0,
-      timer: clotSpeed(lvl) * 1.5,
-      speed: clotSpeed(lvl),
-      pulse: 0
-    };
+      if (S.grid[y][x].clot){
+        S.clot = {
+          x: x, y: y, vx: 0, vy: 0,
+          timer: clotSpeed(S.isCustomLevel ? 10 : S.currentLevel) * 1.5,
+          speed: clotSpeed(S.isCustomLevel ? 10 : S.currentLevel),
+          pulse: 0
+        };
+        S.grid[y][x].clot = false;
+      }
+    }
   }
-  $('game-lvl-num').textContent = lvl;
+  
+  $('game-lvl-num').textContent = customData ? '★' : lvl;
   updateHeartsUI();
   updatePulseUI();
+  updateTimeUI();
+  
   goTo('screen-game');
+  
   await new Promise(r => setTimeout(r, 30));
   initCanvas();
   fitCanvas();
@@ -894,31 +1072,49 @@ async function startLevel(lvl){
     S.clot.vx = (S.clot.x + 0.5) * cellSize;
     S.clot.vy = (S.clot.y + 0.5) * cellSize;
   }
+  
   setTimeout(() => {
     $('level-loading').classList.remove('active');
     startLock = false;
   }, 220);
 }
 
+// ============ TIMER ============
+function updateTimer(){
+  if (S.gameActive && S.gameState === 'playing'){
+    S.levelElapsed = (Date.now() - S.levelStartTime) / 1000;
+    updateTimeUI();
+  }
+}
+function updateTimeUI(){
+  const el = $('game-time');
+  if (el) el.textContent = formatTime(S.levelElapsed);
+}
+
+// ============ MOVE ============
 let moveLock = false;
 function tryMove(dx, dy){
   if (moveLock) return;
   if (S.gameState !== 'playing') return;
   moveLock = true;
   setTimeout(() => { moveLock = false; }, 55);
+  
   const nx = S.player.x + dx;
   const ny = S.player.y + dy;
   const n = S.size;
   if (nx < 0 || nx >= n || ny < 0 || ny >= n) return;
   if (S.grid[ny][nx].wall){ vibrate(6); return; }
+  
   const diff = DIFFICULTY[S.settings.difficulty];
   S.player.x = nx;
   S.player.y = ny;
   S.moveCount++;
   S.pulse -= diff.moveCost;
+  
   const cell = S.grid[ny][nx];
   const px = (nx + 0.5) * cellSize;
   const py = (ny + 0.5) * cellSize;
+  
   if (cell.heart){
     cell.heart = false;
     S.pulse = Math.min(MAX_PULSE, S.pulse + diff.heartBonus);
@@ -929,6 +1125,7 @@ function tryMove(dx, dy){
     vibrate(12);
     updateHeartsUI();
   }
+  
   if (cell.spike){
     S.pulse -= diff.spikeDamage;
     S.spikeHits++;
@@ -938,18 +1135,22 @@ function tryMove(dx, dy){
     SFX.spike();
     vibrate(45);
   }
+  
   if (cell.exit){
     win();
     return;
   }
+  
   if (S.pulse <= 0){
     S.pulse = 0;
     updatePulseUI();
     lose('Пульс упал до нуля');
     return;
   }
+  
   updatePulseUI();
   if (!cell.heart && !cell.spike) SFX.move();
+  
   if (S.clot && S.clot.x === S.player.x && S.clot.y === S.player.y){
     clotHit();
   }
@@ -961,6 +1162,7 @@ function updateClot(dt){
   S.clot.pulse += dt;
   if (S.clot.timer > 0) return;
   S.clot.timer = S.clot.speed;
+  
   const next = nextStepBFS(S.grid, S.clot.x, S.clot.y, S.player.x, S.player.y);
   if (!next) return;
   S.clot.x = next.x;
@@ -1021,27 +1223,37 @@ function clotHit(){
   updatePulseUI();
 }
 
+// ============ WIN / LOSE ============
 function win(){
   if (S.gameState !== 'playing') return;
   S.gameState = 'won';
   SFX.win();
   vibrate([20, 40, 20]);
+  
   const allHearts = S.heartsTotal > 0 && S.heartsCollected === S.heartsTotal;
   const halfPulse = S.pulse >= MAX_PULSE * 0.5;
+  
   let stars = 1;
   if (allHearts && halfPulse) stars = 3;
   else if (allHearts || halfPulse) stars = 2;
-  const prev = S.completed[S.currentLevel] || 0;
-  if (stars > prev) S.completed[S.currentLevel] = stars;
-  if (S.currentLevel + 1 > S.maxUnlocked){
-    S.maxUnlocked = Math.min(TOTAL_LEVELS, S.currentLevel + 1);
+  
+  if (!S.isCustomLevel){
+    const prev = S.completed[S.currentLevel] || 0;
+    if (stars > prev) S.completed[S.currentLevel] = stars;
+    if (S.currentLevel + 1 > S.maxUnlocked){
+      S.maxUnlocked = Math.min(TOTAL_LEVELS, S.currentLevel + 1);
+    }
+    saveProgress();
   }
-  saveProgress();
-  $('win-title').textContent = S.currentLevel === TOTAL_LEVELS ? 'ВСЁ ПРОЙДЕНО' : 'Уровень пройден';
+  
+  $('win-title').textContent = S.isCustomLevel ? 'Уровень пройден!' : (S.currentLevel === TOTAL_LEVELS ? 'ВСЁ ПРОЙДЕНО' : 'Уровень пройден');
   $('win-pulse').textContent = Math.round(S.pulse);
   $('win-hearts').textContent = S.heartsCollected + '/' + S.heartsTotal;
-  $('btn-next').textContent = S.currentLevel === TOTAL_LEVELS ? 'В меню' : 'Дальше';
+  $('win-time').textContent = formatTime(S.levelElapsed);
+  $('btn-next').style.display = S.isCustomLevel || S.currentLevel === TOTAL_LEVELS ? 'none' : 'flex';
+  
   for (let i = 1; i <= 3; i++) $('star-' + i).classList.remove('on');
+  
   setTimeout(() => {
     $('overlay-win').classList.add('active');
     for (let i = 1; i <= stars; i++){
@@ -1059,9 +1271,26 @@ function lose(reason){
   SFX.lose();
   vibrate([60, 40, 80]);
   $('lose-reason').textContent = reason || 'Пульс упал до нуля';
+  $('lose-pulse').textContent = Math.round(S.pulse);
+  $('lose-time').textContent = formatTime(S.levelElapsed);
   setTimeout(() => $('overlay-lose').classList.add('active'), 350);
 }
 
+function pauseGame(){
+  if (S.gameState !== 'playing') return;
+  S.gameState = 'paused';
+  $('pause-time').textContent = 'Время: ' + formatTime(S.levelElapsed);
+  $('overlay-pause').classList.add('active');
+}
+
+function resumeGame(){
+  if (S.gameState !== 'paused') return;
+  S.gameState = 'playing';
+  S.levelStartTime = Date.now() - S.levelElapsed * 1000;
+  $('overlay-pause').classList.remove('active');
+}
+
+// ============ PARTICLES ============
 function spawnParticles(x, y, color, count){
   for (let i = 0; i < count; i++){
     const a = Math.random() * Math.PI * 2;
@@ -1076,6 +1305,7 @@ function addFloater(x, y, text, color){
   S.floaters.push({ x, y, text, color, life: 1.0, maxLife: 1.0, vy: -70 });
 }
 
+// ============ UI UPDATE ============
 function updatePulseUI(){
   const pct = clamp(S.pulse, 0, MAX_PULSE) / MAX_PULSE * 100;
   const fill = $('pulse-fill');
@@ -1093,11 +1323,13 @@ function updateHeartsUI(){
   if (el) el.textContent = S.heartsCollected + '/' + S.heartsTotal;
 }
 
+// ============ RENDER ============
 function render(dt){
   if (!S.gameActive || !canvas || !S.grid.length) return;
   const n = S.size;
   const cs = cellSize;
   const T = S.animTime;
+  
   let sx = 0, sy = 0;
   if (S.shakeTime > 0){
     S.shakeTime = Math.max(0, S.shakeTime - dt);
@@ -1105,6 +1337,7 @@ function render(dt){
     sx = (Math.random() - 0.5) * mag;
     sy = (Math.random() - 0.5) * mag;
   }
+  
   ctx.save();
   ctx.clearRect(0, 0, canvasSize, canvasSize);
   const bgGrad = ctx.createRadialGradient(canvasSize/2, canvasSize/2, 0, canvasSize/2, canvasSize/2, canvasSize * 0.75);
@@ -1112,26 +1345,32 @@ function render(dt){
   bgGrad.addColorStop(1, '#0A0E13');
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, canvasSize, canvasSize);
+  
   ctx.translate(sx, sy);
+  
   for (let y = 0; y < n; y++){
     for (let x = 0; x < n; x++){
       drawCell(x, y, cs, T);
     }
   }
+  
   const tX = (S.player.x + 0.5) * cs;
   const tY = (S.player.y + 0.5) * cs;
   const k = 1 - Math.pow(0.0001, dt);
   S.playerVisual.x += (tX - S.playerVisual.x) * k;
   S.playerVisual.y += (tY - S.playerVisual.y) * k;
+  
   if (S.clot){
     const cx = (S.clot.x + 0.5) * cs;
     const cy = (S.clot.y + 0.5) * cs;
     S.clot.vx += (cx - S.clot.vx) * k;
     S.clot.vy += (cy - S.clot.vy) * k;
   }
+  
   if (S.settings.hints) drawHints(cs, T);
   if (S.clot) drawClot(S.clot.vx, S.clot.vy, cs, T);
   drawPlayer(S.playerVisual.x, S.playerVisual.y, cs * 0.38, T);
+  
   if (S.settings.particles){
     for (let i = S.particles.length - 1; i >= 0; i--){
       const p = S.particles[i];
@@ -1146,6 +1385,7 @@ function render(dt){
     }
     ctx.globalAlpha = 1;
   }
+  
   for (let i = S.floaters.length - 1; i >= 0; i--){
     const f = S.floaters[i];
     f.y += f.vy * dt; f.life -= dt;
@@ -1162,6 +1402,7 @@ function render(dt){
   }
   ctx.globalAlpha = 1;
   ctx.restore();
+  
   if (S.gameState === 'playing' && S.pulse < 30){
     const intensity = (30 - S.pulse) / 30;
     const grd = ctx.createRadialGradient(canvasSize/2, canvasSize/2, canvasSize * 0.3, canvasSize/2, canvasSize/2, canvasSize * 0.75);
@@ -1175,6 +1416,7 @@ function render(dt){
 function drawCell(x, y, cs, T){
   const cell = S.grid[y][x];
   const px = x * cs, py = y * cs;
+  
   if (cell.wall){
     const pad = Math.max(1.5, cs * 0.04);
     const r = Math.max(3, cs * 0.14);
@@ -1190,8 +1432,10 @@ function drawCell(x, y, cs, T){
     roundRect(px + pad + 0.5, py + pad + 0.5, cs - pad*2 - 1, cs - pad*2 - 1, r); ctx.stroke();
     return;
   }
+  
   ctx.strokeStyle = 'rgba(255,255,255,0.025)'; ctx.lineWidth = 1;
   ctx.strokeRect(px + 0.5, py + 0.5, cs - 1, cs - 1);
+  
   if (cell.heart){
     const cx = px + cs/2, cy = py + cs/2;
     const ps = 1 + Math.sin(T * 3 + x * 0.5 + y * 0.7) * 0.08;
@@ -1211,6 +1455,7 @@ function drawCell(x, y, cs, T){
     ctx.ellipse(-size * 0.25, -size * 0.35, size * 0.15, size * 0.25, -0.4, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   }
+  
   if (cell.spike){
     const cx = px + cs/2, cy = py + cs/2;
     const s = cs * 0.55;
@@ -1226,6 +1471,7 @@ function drawCell(x, y, cs, T){
     tipGlow.addColorStop(0, 'rgba(230,57,70,0.5)'); tipGlow.addColorStop(1, 'rgba(230,57,70,0)');
     ctx.fillStyle = tipGlow; ctx.beginPath(); ctx.arc(cx, cy - s * 0.4, s * 0.4, 0, Math.PI * 2); ctx.fill();
   }
+  
   if (cell.exit){
     const cx = px + cs/2, cy = py + cs/2;
     const ps = 1 + Math.sin(T * 2.5) * 0.1;
@@ -1324,13 +1570,16 @@ function roundRect(x, y, w, h, r){
   ctx.closePath();
 }
 
+// ============ GAME LOOP ============
 let lastTime = performance.now();
 function loop(now){
   const dt = Math.min(0.05, (now - lastTime) / 1000);
   lastTime = now;
   S.animTime += dt;
+  
   if (S.gameActive && S.gameState === 'playing'){
     updateClot(dt);
+    updateTimer();
     render(dt);
   } else if (S.gameActive && canvas && S.grid.length){
     render(dt);
@@ -1338,6 +1587,7 @@ function loop(now){
   requestAnimationFrame(loop);
 }
 
+// ============ INPUT ============
 function setupInputs(){
   document.querySelectorAll('.dpad-btn').forEach(btn => {
     const handler = (e) => {
@@ -1353,6 +1603,7 @@ function setupInputs(){
     btn.addEventListener('touchstart', handler, { passive: false });
     btn.addEventListener('mousedown', handler);
   });
+  
   let tStart = null;
   canvas.addEventListener('touchstart', (e) => {
     if (S.gameState !== 'playing') return;
@@ -1376,6 +1627,7 @@ function setupInputs(){
       tapCell(t.clientX, t.clientY);
     }
   }, { passive: false });
+  
   let mStart = null;
   canvas.addEventListener('mousedown', (e) => {
     if (S.gameState !== 'playing') return;
@@ -1394,6 +1646,7 @@ function setupInputs(){
       tapCell(e.clientX, e.clientY);
     }
   });
+  
   document.addEventListener('keydown', (e) => {
     if (S.gameState !== 'playing') return;
     const k = e.key;
@@ -1402,14 +1655,13 @@ function setupInputs(){
     else if (k === 'ArrowDown' || k === 's' || k === 'S') d = [0, 1];
     else if (k === 'ArrowLeft' || k === 'a' || k === 'A') d = [-1, 0];
     else if (k === 'ArrowRight' || k === 'd' || k === 'D') d = [1, 0];
+    else if (k === 'Escape' || k === 'p' || k === 'P'){ pauseGame(); return; }
     if (d){ e.preventDefault(); initAudio(); tryMove(d[0], d[1]); }
   });
+  
   document.addEventListener('visibilitychange', () => {
     if (document.hidden){
-      if (S.gameState === 'playing') S.gameState = 'paused';
-    } else {
-      if (S.gameState === 'paused') S.gameState = 'playing';
-      lastTime = performance.now();
+      if (S.gameState === 'playing') pauseGame();
     }
   });
 }
@@ -1427,22 +1679,16 @@ function tapCell(clientX, clientY){
   }
 }
 
+// ============ LEVELS UI ============
 function renderLevels(){
   const wrap = $('levels-wrap');
   if (!wrap) return;
   wrap.innerHTML = '';
-  const chapters = [
-    { name: 'Пролог', range: [1, 5] },
-    { name: 'Пробуждение', range: [6, 15] },
-    { name: 'Давление', range: [16, 30] },
-    { name: 'Разлом', range: [31, 45] },
-    { name: 'Бездна', range: [46, 55] },
-    { name: 'Финал', range: [56, 60] }
-  ];
-  for (const ch of chapters){
+  
+  for (const ch of CHAPTERS){
     const label = document.createElement('div');
     label.className = 'levels-chapter';
-    label.textContent = ch.name;
+    label.innerHTML = '<i class="fa-solid ' + ch.icon + '" style="color:' + ch.color + ';"></i> ' + ch.name;
     wrap.appendChild(label);
     const grid = document.createElement('div');
     grid.className = 'levels-grid';
@@ -1475,8 +1721,255 @@ function renderLevels(){
     }
     wrap.appendChild(grid);
   }
+  
+  // Пользовательские уровни
+  if (S.customLevels.length > 0){
+    const label = document.createElement('div');
+    label.className = 'levels-chapter';
+    label.innerHTML = '<i class="fa-solid fa-star" style="color:var(--purple);"></i> Мои уровни';
+    wrap.appendChild(label);
+    const grid = document.createElement('div');
+    grid.className = 'levels-grid';
+    S.customLevels.forEach((lvl, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'level-btn custom';
+      const num = document.createElement('span');
+      num.className = 'lvl-num';
+      num.textContent = '★';
+      btn.appendChild(num);
+      const name = document.createElement('span');
+      name.style.cssText = 'font-size:8px;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
+      name.textContent = lvl.name;
+      btn.appendChild(name);
+      btn.addEventListener('click', () => {
+        initAudio();
+        SFX.click();
+        startLevel(-1, lvl);
+      });
+      grid.appendChild(btn);
+    });
+    wrap.appendChild(grid);
+  }
 }
 
+// ============ EDITOR ============
+let editorState = {
+  size: 5,
+  tool: 'empty',
+  grid: [],
+  isDrawing: false
+};
+
+function initEditor(){
+  editorState.size = 5;
+  resetEditorGrid();
+  renderEditor();
+}
+
+function resetEditorGrid(){
+  editorState.grid = [];
+  for (let y = 0; y < editorState.size; y++){
+    editorState.grid[y] = [];
+    for (let x = 0; x < editorState.size; x++){
+      editorState.grid[y][x] = { wall: false, heart: false, spike: false, exit: false, clot: false };
+    }
+  }
+  editorState.grid[0][0].wall = false;
+  editorState.grid[editorState.size-1][editorState.size-1].exit = true;
+}
+
+function renderEditor(){
+  const canvas = $('editor-canvas');
+  if (!canvas) return;
+  const wrap = canvas.parentElement;
+  const size = Math.min(wrap.clientWidth - 16, wrap.clientHeight - 16, 400);
+  canvas.style.width = size + 'px';
+  canvas.style.height = size + 'px';
+  canvas.width = Math.round(size * DPR);
+  canvas.height = Math.round(size * DPR);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  
+  const cs = size / editorState.size;
+  
+  ctx.fillStyle = '#11161D';
+  ctx.fillRect(0, 0, size, size);
+  
+  for (let y = 0; y < editorState.size; y++){
+    for (let x = 0; x < editorState.size; x++){
+      const cell = editorState.grid[y][x];
+      const px = x * cs, py = y * cs;
+      
+      if (cell.wall){
+        ctx.fillStyle = '#2C3540';
+        ctx.fillRect(px + 2, py + 2, cs - 4, cs - 4);
+        ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+        ctx.strokeRect(px + 2, py + 2, cs - 4, cs - 4);
+      } else {
+        ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+        ctx.strokeRect(px + 0.5, py + 0.5, cs - 1, cs - 1);
+      }
+      
+      if (cell.heart){
+        ctx.fillStyle = '#E63946';
+        ctx.beginPath();
+        ctx.arc(px + cs/2, py + cs/2, cs * 0.25, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (cell.spike){
+        ctx.fillStyle = '#4A4A52';
+        ctx.beginPath();
+        ctx.moveTo(px + cs/2, py + cs * 0.2);
+        ctx.lineTo(px + cs * 0.75, py + cs * 0.8);
+        ctx.lineTo(px + cs * 0.25, py + cs * 0.8);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#E63946';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+      if (cell.exit){
+        ctx.fillStyle = '#FFC857';
+        ctx.beginPath();
+        ctx.arc(px + cs/2, py + cs/2, cs * 0.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (cell.clot){
+        ctx.fillStyle = '#A84A7F';
+        ctx.beginPath();
+        ctx.arc(px + cs/2, py + cs/2, cs * 0.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (x === 0 && y === 0){
+        ctx.fillStyle = 'rgba(255,255,255,0.3)';
+        ctx.font = 'bold ' + (cs * 0.3) + 'px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('S', px + cs/2, py + cs/2 + cs * 0.1);
+      }
+    }
+  }
+}
+
+function editorApplyTool(x, y){
+  if (x < 0 || x >= editorState.size || y < 0 || y >= editorState.size) return;
+  const cell = editorState.grid[y][x];
+  
+  // Сброс всех свойств
+  cell.wall = false;
+  cell.heart = false;
+  cell.spike = false;
+  cell.exit = false;
+  cell.clot = false;
+  
+  if (editorState.tool === 'wall') cell.wall = true;
+  else if (editorState.tool === 'heart') cell.heart = true;
+  else if (editorState.tool === 'spike') cell.spike = true;
+  else if (editorState.tool === 'exit') cell.exit = true;
+  else if (editorState.tool === 'clot') cell.clot = true;
+  else if (editorState.tool === 'start'){
+    // Старт всегда в (0,0)
+    editorState.grid[0][0].wall = false;
+  }
+  // 'empty' и 'erase' — оставляем пустым
+  
+  renderEditor();
+}
+
+// ============ LIBRARY ============
+function renderLibrary(){
+  const wrap = $('library-wrap');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+  
+  if (S.customLevels.length === 0){
+    wrap.innerHTML = '<div class="library-empty"><i class="fa-regular fa-folder-open"></i><p>У вас пока нет сохранённых уровней.<br>Создайте уровень в редакторе!</p></div>';
+    return;
+  }
+  
+  S.customLevels.forEach((lvl, idx) => {
+    const item = document.createElement('div');
+    item.className = 'library-item';
+    item.innerHTML = `
+      <div class="library-item-info">
+        <div class="library-item-name">${lvl.name}</div>
+        <div class="library-item-meta">${lvl.grid.length}×${lvl.grid.length} · ${formatDate(lvl.date)}</div>
+      </div>
+      <div class="library-item-actions">
+        <button data-action="play" data-idx="${idx}" title="Играть"><i class="fa-solid fa-play"></i></button>
+        <button data-action="export" data-idx="${idx}" title="Экспорт"><i class="fa-solid fa-file-export"></i></button>
+        <button data-action="delete" data-idx="${idx}" class="danger" title="Удалить"><i class="fa-solid fa-trash"></i></button>
+      </div>
+    `;
+    wrap.appendChild(item);
+  });
+  
+  wrap.querySelectorAll('button[data-action]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.dataset.idx);
+      const action = btn.dataset.action;
+      if (action === 'play'){
+        initAudio();
+        SFX.click();
+        startLevel(-1, S.customLevels[idx]);
+      } else if (action === 'export'){
+        exportLevel(S.customLevels[idx]);
+      } else if (action === 'delete'){
+        if (confirm('Удалить уровень "' + S.customLevels[idx].name + '"?')){
+          S.customLevels.splice(idx, 1);
+          saveProgress();
+          renderLibrary();
+          toast('Уровень удалён');
+        }
+      }
+    });
+  });
+}
+
+function formatDate(ts){
+  if (!ts) return '';
+  const d = new Date(ts);
+  return d.toLocaleDateString('ru-RU');
+}
+
+function exportLevel(lvl){
+  const data = JSON.stringify(lvl, null, 2);
+  const blob = new Blob([data], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = (lvl.name || 'level') + '.plvl';
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('Уровень экспортирован');
+}
+
+function importLevel(file){
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!data.grid || !Array.isArray(data.grid) || !data.name){
+        throw new Error('Неверный формат');
+      }
+      // Валидация
+      const size = data.grid.length;
+      for (let y = 0; y < size; y++){
+        if (!Array.isArray(data.grid[y]) || data.grid[y].length !== size){
+          throw new Error('Неверная структура сетки');
+        }
+      }
+      data.date = Date.now();
+      S.customLevels.push(data);
+      saveProgress();
+      toast('Уровень импортирован: ' + data.name);
+    } catch(err){
+      toast('Ошибка импорта: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+// ============ MENU BACKGROUND ============
 function initMenuBg(){
   const bgCanvas = $('menu-bg-canvas');
   if (!bgCanvas) return;
@@ -1519,6 +2012,7 @@ function initMenuBg(){
   start();
 }
 
+// ============ SETTINGS ============
 function updateSettingsUI(){
   $('toggle-sound').checked = S.settings.sound;
   $('toggle-vibration').checked = S.settings.vibration;
@@ -1531,29 +2025,13 @@ function updateSettingsUI(){
 }
 
 function bindSettings(){
-  $('toggle-sound').addEventListener('change', (e) => {
-    S.settings.sound = e.target.checked; saveProgress();
-    if (S.settings.sound) SFX.click();
-  });
-  $('toggle-vibration').addEventListener('change', (e) => {
-    S.settings.vibration = e.target.checked; saveProgress();
-    if (S.settings.vibration) vibrate(20);
-  });
-  $('toggle-hints').addEventListener('change', (e) => {
-    S.settings.hints = e.target.checked; saveProgress(); SFX.click();
-  });
-  $('toggle-particles').addEventListener('change', (e) => {
-    S.settings.particles = e.target.checked; saveProgress(); SFX.click();
-  });
-  $('toggle-contrast').addEventListener('change', (e) => {
-    S.settings.highContrast = e.target.checked; saveProgress();
-    applyContrast(); SFX.click();
-  });
+  $('toggle-sound').addEventListener('change', (e) => { S.settings.sound = e.target.checked; saveProgress(); if (S.settings.sound) SFX.click(); });
+  $('toggle-vibration').addEventListener('change', (e) => { S.settings.vibration = e.target.checked; saveProgress(); if (S.settings.vibration) vibrate(20); });
+  $('toggle-hints').addEventListener('change', (e) => { S.settings.hints = e.target.checked; saveProgress(); SFX.click(); });
+  $('toggle-particles').addEventListener('change', (e) => { S.settings.particles = e.target.checked; saveProgress(); SFX.click(); });
+  $('toggle-contrast').addEventListener('change', (e) => { S.settings.highContrast = e.target.checked; saveProgress(); applyContrast(); SFX.click(); });
   document.querySelectorAll('#diff-segment button').forEach(b => {
-    b.addEventListener('click', () => {
-      S.settings.difficulty = b.dataset.diff;
-      saveProgress(); updateSettingsUI(); SFX.click();
-    });
+    b.addEventListener('click', () => { S.settings.difficulty = b.dataset.diff; saveProgress(); updateSettingsUI(); SFX.click(); });
   });
   $('btn-reset').addEventListener('click', () => {
     if (confirm('Сбросить весь прогресс? Это действие нельзя отменить.')){
@@ -1578,56 +2056,164 @@ function applyContrast(){
   }
 }
 
+// ============ EVENT BINDINGS ============
 function bindUI(){
   $('btn-play').addEventListener('click', () => { initAudio(); SFX.click(); startLevel(Math.min(S.maxUnlocked, TOTAL_LEVELS)); });
   $('btn-levels').addEventListener('click', () => { initAudio(); SFX.click(); renderLevels(); goTo('screen-levels'); });
+  $('btn-editor').addEventListener('click', () => { initAudio(); SFX.click(); initEditor(); goTo('screen-editor'); });
   $('btn-settings').addEventListener('click', () => { initAudio(); SFX.click(); updateSettingsUI(); goTo('screen-settings'); });
+  
   $('btn-levels-back').addEventListener('click', () => { SFX.click(); goTo('screen-menu'); });
   $('btn-settings-back').addEventListener('click', () => { SFX.click(); goTo('screen-menu'); });
-  $('btn-game-back').addEventListener('click', () => { SFX.click(); S.gameState = 'idle'; renderLevels(); goTo('screen-levels'); });
-  $('btn-next').addEventListener('click', () => {
-    SFX.click();
-    if (S.currentLevel === TOTAL_LEVELS) goTo('screen-menu');
-    else startLevel(S.currentLevel + 1);
+  $('btn-editor-back').addEventListener('click', () => { SFX.click(); goTo('screen-menu'); });
+  $('btn-library-back').addEventListener('click', () => { SFX.click(); goTo('screen-editor'); });
+  
+  $('btn-game-pause').addEventListener('click', () => { SFX.click(); pauseGame(); });
+  $('btn-resume').addEventListener('click', () => { SFX.click(); resumeGame(); });
+  $('btn-retry-pause').addEventListener('click', () => { SFX.click(); $('overlay-pause').classList.remove('active'); startLevel(S.isCustomLevel ? -1 : S.currentLevel, S.isCustomLevel ? S.grid : undefined); });
+  $('btn-pause-menu').addEventListener('click', () => { SFX.click(); $('overlay-pause').classList.remove('active'); S.gameState = 'idle'; renderLevels(); goTo('screen-levels'); });
+  
+  $('btn-next').addEventListener('click', () => { SFX.click(); if (S.currentLevel === TOTAL_LEVELS) goTo('screen-menu'); else startLevel(S.currentLevel + 1); });
+  $('btn-retry-win').addEventListener('click', () => { SFX.click(); $('overlay-win').classList.remove('active'); startLevel(S.isCustomLevel ? -1 : S.currentLevel, S.isCustomLevel ? {grid: S.grid} : undefined); });
+  $('btn-win-menu').addEventListener('click', () => { SFX.click(); $('overlay-win').classList.remove('active'); S.gameState = 'idle'; goTo('screen-menu'); });
+  
+  $('btn-retry').addEventListener('click', () => { SFX.click(); $('overlay-lose').classList.remove('active'); startLevel(S.isCustomLevel ? -1 : S.currentLevel, S.isCustomLevel ? {grid: S.grid} : undefined); });
+  $('btn-lose-menu').addEventListener('click', () => { SFX.click(); $('overlay-lose').classList.remove('active'); S.gameState = 'idle'; goTo('screen-menu'); });
+  $('btn-lose-levels').addEventListener('click', () => { SFX.click(); $('overlay-lose').classList.remove('active'); renderLevels(); goTo('screen-levels'); });
+  
+  // Editor
+  $('editor-size-dec').addEventListener('click', () => {
+    if (editorState.size > 3){
+      editorState.size--;
+      $('editor-size-label').textContent = editorState.size + '×' + editorState.size;
+      resetEditorGrid();
+      renderEditor();
+    }
   });
-  $('btn-win-levels').addEventListener('click', () => {
-    initAudio(); SFX.click();
-    $('overlay-win').classList.remove('active');
-    renderLevels();
-    goTo('screen-levels');
+  $('editor-size-inc').addEventListener('click', () => {
+    if (editorState.size < 10){
+      editorState.size++;
+      $('editor-size-label').textContent = editorState.size + '×' + editorState.size;
+      resetEditorGrid();
+      renderEditor();
+    }
   });
-  $('btn-retry').addEventListener('click', () => { SFX.click(); startLevel(S.currentLevel); });
-  $('btn-lose-levels').addEventListener('click', () => {
-    initAudio(); SFX.click();
-    $('overlay-lose').classList.remove('active');
-    renderLevels();
-    goTo('screen-levels');
+  
+  document.querySelectorAll('.editor-tool').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.editor-tool').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      editorState.tool = btn.dataset.tool;
+    });
   });
+  
+  const editorCanvas = $('editor-canvas');
+  editorCanvas.addEventListener('pointerdown', (e) => {
+    editorState.isDrawing = true;
+    handleEditorInput(e);
+  });
+  editorCanvas.addEventListener('pointermove', (e) => {
+    if (editorState.isDrawing) handleEditorInput(e);
+  });
+  editorCanvas.addEventListener('pointerup', () => { editorState.isDrawing = false; });
+  editorCanvas.addEventListener('pointerleave', () => { editorState.isDrawing = false; });
+  
+  $('btn-editor-test').addEventListener('click', () => {
+    // Валидация
+    let hasStart = false, hasExit = false;
+    for (let y = 0; y < editorState.size; y++){
+      for (let x = 0; x < editorState.size; x++){
+        if (x === 0 && y === 0) hasStart = true;
+        if (editorState.grid[y][x].exit) hasExit = true;
+      }
+    }
+    if (!hasStart || !hasExit){
+      toast('Нужны старт (0,0) и выход!');
+      return;
+    }
+    const levelData = {
+      name: 'Тестовый уровень',
+      grid: JSON.parse(JSON.stringify(editorState.grid)),
+      date: Date.now()
+    };
+    startLevel(-1, levelData);
+  });
+  
+  $('btn-editor-save').addEventListener('click', () => {
+    $('modal-save-name').value = '';
+    $('modal-save').classList.add('active');
+  });
+  $('modal-save-cancel').addEventListener('click', () => { $('modal-save').classList.remove('active'); });
+  $('modal-save-ok').addEventListener('click', () => {
+    const name = $('modal-save-name').value.trim();
+    if (!name){ toast('Введите название'); return; }
+    const levelData = {
+      name: name,
+      grid: JSON.parse(JSON.stringify(editorState.grid)),
+      date: Date.now()
+    };
+    S.customLevels.push(levelData);
+    saveProgress();
+    $('modal-save').classList.remove('active');
+    toast('Уровень сохранён!');
+  });
+  
+  $('btn-editor-export').addEventListener('click', () => {
+    const name = prompt('Название уровня:', 'Мой уровень');
+    if (!name) return;
+    const levelData = {
+      name: name,
+      grid: JSON.parse(JSON.stringify(editorState.grid)),
+      date: Date.now()
+    };
+    exportLevel(levelData);
+  });
+  
+  $('btn-editor-import').addEventListener('click', () => {
+    $('file-import').click();
+  });
+  $('file-import').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) importLevel(file);
+    e.target.value = '';
+  });
+  
+  $('btn-editor-clear').addEventListener('click', () => {
+    if (confirm('Очистить редактор?')){
+      resetEditorGrid();
+      renderEditor();
+    }
+  });
+  
+  // PWA Install
+  let deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    setTimeout(() => { $('install-prompt').classList.add('show'); }, 3000);
+  });
+  $('btn-install').addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') toast('PULSE установлен!');
+    deferredPrompt = null;
+    $('install-prompt').classList.remove('show');
+  });
+  $('btn-install-close').addEventListener('click', () => { $('install-prompt').classList.remove('show'); });
 }
 
-// PWA Install
-let deferredPrompt = null;
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-  setTimeout(() => {
-    $('install-prompt').classList.add('show');
-  }, 3000);
-});
-$('btn-install').addEventListener('click', async () => {
-  if (!deferredPrompt) return;
-  deferredPrompt.prompt();
-  const { outcome } = await deferredPrompt.userChoice;
-  if (outcome === 'accepted') {
-    toast('PULSE установлен!');
-  }
-  deferredPrompt = null;
-  $('install-prompt').classList.remove('show');
-});
-$('btn-install-close').addEventListener('click', () => {
-  $('install-prompt').classList.remove('show');
-});
+function handleEditorInput(e){
+  const canvas = $('editor-canvas');
+  const rect = canvas.getBoundingClientRect();
+  const size = parseFloat(canvas.style.width);
+  const cs = size / editorState.size;
+  const x = Math.floor((e.clientX - rect.left) / cs);
+  const y = Math.floor((e.clientY - rect.top) / cs);
+  editorApplyTool(x, y);
+}
 
+// ============ BOOT ============
 function boot(){
   loadProgress();
   initCanvas();
@@ -1636,14 +2222,11 @@ function boot(){
   setupInputs();
   initMenuBg();
   applyContrast();
-
-  // Register Service Worker
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('service-worker.js').catch(err => {
-      console.log('SW registration failed:', err);
-    });
+  
+  if ('serviceWorker' in navigator){
+    navigator.serviceWorker.register('service-worker.js').catch(err => console.log('SW failed:', err));
   }
-
+  
   const fill = $('load-fill');
   const labels = ['Инициализация...', 'Сборка уровней...', 'Калибровка пульса...', 'Готово'];
   let p = 0, stage = 0;
@@ -1652,16 +2235,10 @@ function boot(){
     if (p > 100) p = 100;
     fill.style.width = p + '%';
     const newStage = Math.min(3, Math.floor(p / 34));
-    if (newStage !== stage){
-      stage = newStage;
-      $('load-label').textContent = labels[stage];
-    }
-    if (p >= 100){
-      clearInterval(iv);
-      $('load-label').textContent = labels[3];
-    }
+    if (newStage !== stage){ stage = newStage; $('load-label').textContent = labels[stage]; }
+    if (p >= 100){ clearInterval(iv); $('load-label').textContent = labels[3]; }
   }, 110);
-
+  
   requestAnimationFrame(loop);
   setTimeout(() => goTo('screen-menu'), 1900);
 }
