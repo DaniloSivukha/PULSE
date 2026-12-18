@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="pulse-logo.png">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<title>PULSE v1.3 — DaniloSivukha</title>
+<title>PULSE v1.3</title>
 <style>
 :root{
   --bg:#0D1117;--bg-2:#161B22;--bg-3:#1C222B;--surface:#21262D;--surface-2:#2A323D;
@@ -71,21 +71,36 @@ button{font-family:inherit;border:none;cursor:pointer;background:none;color:inhe
 .icon-btn{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text-2);background:var(--surface);border:1px solid var(--border);flex-shrink:0;}
 .icon-btn:active{background:var(--surface-2);}
 
-/* LEVELS */
-#screen-levels{background:var(--bg);}
-.levels-wrap{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px;padding-bottom:calc(16px + var(--safe-bottom));}
-.levels-chapter{font-size:11px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;font-weight:700;margin:16px 0 8px 4px;display:flex;align-items:center;gap:8px;}
-.levels-chapter::after{content:"";flex:1;height:1px;background:var(--border);}
-.levels-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px;}
-.level-btn{aspect-ratio:1/1;border-radius:14px;background:var(--surface);color:var(--text);font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;position:relative;border:1px solid var(--border);transition:all .1s;}
-.level-btn:active:not(.locked){transform:translateY(2px);}
-.level-btn.locked{background:var(--bg-2);color:var(--text-muted);cursor:not-allowed;border-color:rgba(255,255,255,.04);}
-.level-btn.locked::before{content:"\f023";font-family:"Font Awesome 6 Free";font-weight:900;font-size:14px;opacity:.4;}
-.level-btn.locked .lvl-num{display:none;}
-.level-btn.completed{background:linear-gradient(180deg,rgba(230,57,70,.15),rgba(230,57,70,.08));border-color:rgba(230,57,70,.4);color:var(--red-bright);}
-.level-btn.current{border-color:var(--red);border-width:2px;box-shadow:0 0 20px rgba(230,57,70,.3);color:var(--red-bright);}
-.level-btn.custom{background:linear-gradient(180deg,rgba(167,139,250,.15),rgba(167,139,250,.08));border-color:rgba(167,139,250,.4);color:var(--purple);}
-.lvl-stars{font-size:8px;letter-spacing:1.5px;color:var(--gold);line-height:1;}
+/* EDITOR */
+#screen-editor{background:var(--bg);}
+.editor-wrap{flex:1;display:flex;flex-direction:column;padding:12px;padding-bottom:calc(12px + var(--safe-bottom));gap:10px;overflow:hidden;}
+.editor-canvas-wrap{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;background:var(--bg-2);border-radius:12px;border:1px solid var(--border);padding:8px;position:relative;}
+#editor-canvas{display:block;touch-action:none;border-radius:8px;background:#11161D;max-width:100%;max-height:100%;}
+.editor-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.editor-tool{padding:10px 4px;background:var(--surface);border:1px solid var(--border);border-radius:10px;font-size:11px;font-weight:700;color:var(--text-2);display:flex;flex-direction:column;align-items:center;gap:4px;transition:all .1s;min-height:60px;}
+.editor-tool i{font-size:16px;}
+.editor-tool.active{background:var(--red);color:#fff;border-color:var(--red-bright);}
+.editor-tool:active{transform:scale(0.95);}
+.editor-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+.editor-actions .btn{padding:12px;font-size:12px;}
+.editor-size-control{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px;background:var(--bg-2);border-radius:10px;border:1px solid var(--border);}
+.editor-size-control button{width:36px;height:36px;border-radius:8px;background:var(--surface);border:1px solid var(--border);color:var(--text);font-size:18px;font-weight:800;}
+.editor-size-control button:active{background:var(--surface-2);}
+.editor-size-control span{font-size:14px;font-weight:700;min-width:40px;text-align:center;}
+
+/* LIBRARY */
+#screen-library{background:var(--bg);}
+.library-wrap{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px;padding-bottom:calc(16px + var(--safe-bottom));}
+.library-empty{text-align:center;padding:40px 20px;color:var(--text-muted);font-size:14px;}
+.library-empty i{font-size:48px;margin-bottom:12px;opacity:.3;display:block;}
+.library-item{background:var(--bg-2);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;}
+.library-item-info{flex:1;min-width:0;}
+.library-item-name{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.library-item-meta{font-size:11px;color:var(--text-muted);margin-top:2px;}
+.library-item-actions{display:flex;gap:6px;}
+.library-item-actions button{width:36px;height:36px;border-radius:8px;background:var(--surface);border:1px solid var(--border);color:var(--text-2);font-size:14px;}
+.library-item-actions button:active{background:var(--surface-2);}
+.library-item-actions button.danger{color:var(--red-bright);}
 
 /* SETTINGS */
 #screen-settings{background:var(--bg);}
@@ -123,6 +138,22 @@ button{font-family:inherit;border:none;cursor:pointer;background:none;color:inhe
 .info-card p{font-size:13px;color:var(--text-muted);line-height:1.5;margin-top:4px;}
 .info-card p b{color:var(--text);}
 .info-card a{color:var(--blue);text-decoration:none;font-weight:600;}
+
+/* LEVELS */
+#screen-levels{background:var(--bg);}
+.levels-wrap{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px;padding-bottom:calc(16px + var(--safe-bottom));}
+.levels-chapter{font-size:11px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;font-weight:700;margin:16px 0 8px 4px;display:flex;align-items:center;gap:8px;}
+.levels-chapter::after{content:"";flex:1;height:1px;background:var(--border);}
+.levels-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px;}
+.level-btn{aspect-ratio:1/1;border-radius:14px;background:var(--surface);color:var(--text);font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;position:relative;border:1px solid var(--border);transition:all .1s;}
+.level-btn:active:not(.locked){transform:translateY(2px);}
+.level-btn.locked{background:var(--bg-2);color:var(--text-muted);cursor:not-allowed;border-color:rgba(255,255,255,.04);}
+.level-btn.locked::before{content:"\f023";font-family:"Font Awesome 6 Free";font-weight:900;font-size:14px;opacity:.4;}
+.level-btn.locked .lvl-num{display:none;}
+.level-btn.completed{background:linear-gradient(180deg,rgba(230,57,70,.15),rgba(230,57,70,.08));border-color:rgba(230,57,70,.4);color:var(--red-bright);}
+.level-btn.current{border-color:var(--red);border-width:2px;box-shadow:0 0 20px rgba(230,57,70,.3);color:var(--red-bright);}
+.level-btn.custom{background:linear-gradient(180deg,rgba(167,139,250,.15),rgba(167,139,250,.08));border-color:rgba(167,139,250,.4);color:var(--purple);}
+.lvl-stars{font-size:8px;letter-spacing:1.5px;color:var(--gold);line-height:1;}
 
 /* GAME */
 #screen-game{background:radial-gradient(ellipse at center,#161B22 0%,#0A0E13 100%);}
@@ -184,38 +215,6 @@ button{font-family:inherit;border:none;cursor:pointer;background:none;color:inhe
 .toast{position:fixed;bottom:max(32px,var(--safe-bottom));left:50%;transform:translate(-50%,100px);background:var(--surface);color:var(--text);padding:12px 24px;border-radius:100px;font-size:13px;font-weight:700;z-index:300;transition:transform .35s;box-shadow:0 8px 32px rgba(0,0,0,.6);pointer-events:none;max-width:calc(100vw - 48px);text-align:center;}
 .toast.show{transform:translate(-50%,0);}
 
-/* EDITOR */
-#screen-editor{background:var(--bg);}
-.editor-wrap{flex:1;display:flex;flex-direction:column;padding:12px;padding-bottom:calc(12px + var(--safe-bottom));gap:10px;overflow:hidden;}
-.editor-canvas-wrap{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;background:var(--bg-2);border-radius:12px;border:1px solid var(--border);padding:8px;}
-#editor-canvas{display:block;touch-action:none;border-radius:8px;background:#11161D;}
-.editor-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
-.editor-tool{padding:10px 4px;background:var(--surface);border:1px solid var(--border);border-radius:10px;font-size:11px;font-weight:700;color:var(--text-2);display:flex;flex-direction:column;align-items:center;gap:4px;transition:all .1s;}
-.editor-tool i{font-size:16px;}
-.editor-tool.active{background:var(--red);color:#fff;border-color:var(--red-bright);}
-.editor-tool:active{transform:scale(0.95);}
-.editor-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
-.editor-actions .btn{padding:12px;font-size:12px;}
-.editor-size-control{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px;background:var(--bg-2);border-radius:10px;border:1px solid var(--border);}
-.editor-size-control button{width:36px;height:36px;border-radius:8px;background:var(--surface);border:1px solid var(--border);color:var(--text);font-size:18px;font-weight:800;}
-.editor-size-control button:active{background:var(--surface-2);}
-.editor-size-control span{font-size:14px;font-weight:700;min-width:40px;text-align:center;}
-
-/* LIBRARY */
-#screen-library{background:var(--bg);}
-.library-wrap{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px;padding-bottom:calc(16px + var(--safe-bottom));}
-.library-empty{text-align:center;padding:40px 20px;color:var(--text-muted);font-size:14px;}
-.library-empty i{font-size:48px;margin-bottom:12px;opacity:.3;}
-.library-item{background:var(--bg-2);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;}
-.library-item-info{flex:1;min-width:0;}
-.library-item-name{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.library-item-meta{font-size:11px;color:var(--text-muted);margin-top:2px;}
-.library-item-actions{display:flex;gap:6px;}
-.library-item-actions button{width:36px;height:36px;border-radius:8px;background:var(--surface);border:1px solid var(--border);color:var(--text-2);font-size:14px;}
-.library-item-actions button:active{background:var(--surface-2);}
-.library-item-actions button.danger{color:var(--red-bright);}
-
-/* INSTALL */
 .install-prompt{position:fixed;bottom:calc(20px + var(--safe-bottom));left:50%;transform:translateX(-50%);background:var(--bg-2);border:1px solid var(--border);border-radius:16px;padding:16px 20px;display:none;align-items:center;gap:12px;box-shadow:0 8px 32px rgba(0,0,0,.5);z-index:200;max-width:calc(100vw - 40px);}
 .install-prompt.show{display:flex;animation:slideUp .3s ease;}
 @keyframes slideUp{from{transform:translateX(-50%) translateY(100px);opacity:0;}to{transform:translateX(-50%) translateY(0);opacity:1;}}
@@ -226,7 +225,6 @@ button{font-family:inherit;border:none;cursor:pointer;background:none;color:inhe
 .install-prompt .install-btn{padding:10px 16px;background:var(--red);color:#fff;border-radius:10px;font-size:13px;font-weight:700;}
 .install-prompt .install-close{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:18px;}
 
-/* MODAL */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:200;backdrop-filter:blur(12px);padding:24px;}
 .modal.active{display:flex;animation:fadeIn .3s;}
 .modal-card{background:var(--bg-2);border-radius:20px;padding:24px;max-width:360px;width:100%;box-shadow:0 24px 64px rgba(0,0,0,.7);display:flex;flex-direction:column;gap:12px;}
@@ -263,6 +261,7 @@ button{font-family:inherit;border:none;cursor:pointer;background:none;color:inhe
 <div id="screen-menu" class="screen">
   <div class="menu-bg"><canvas id="menu-bg-canvas"></canvas></div>
   <div class="menu-content">
+    
     <div class="game-title-wrapper">
       <div class="menu-title">PULSE</div>
       <div class="ecg-line"></div>
@@ -276,6 +275,49 @@ button{font-family:inherit;border:none;cursor:pointer;background:none;color:inhe
     </div>
   </div>
   <div class="menu-footer">DaniloSivukha · v1.3 · 2026</div>
+</div>
+
+<div id="screen-editor" class="screen">
+  <div class="top-bar">
+    <button class="icon-btn" id="btn-editor-back"><i class="fa-solid fa-arrow-left"></i></button>
+    <h2>Редактор уровней</h2>
+  </div>
+  <div class="editor-wrap">
+    <div class="editor-size-control">
+      <button id="editor-size-dec">−</button>
+      <span id="editor-size-label">5×5</span>
+      <button id="editor-size-inc">+</button>
+    </div>
+    <div class="editor-canvas-wrap">
+      <canvas id="editor-canvas"></canvas>
+    </div>
+    <div class="editor-tools">
+      <button class="editor-tool active" data-tool="empty"><i class="fa-regular fa-square"></i>Пусто</button>
+      <button class="editor-tool" data-tool="wall"><i class="fa-solid fa-cube"></i>Стена</button>
+      <button class="editor-tool" data-tool="heart"><i class="fa-solid fa-heart"></i>Сердце</button>
+      <button class="editor-tool" data-tool="spike"><i class="fa-solid fa-triangle-exclamation"></i>Шип</button>
+      <button class="editor-tool" data-tool="start"><i class="fa-solid fa-person"></i>Старт</button>
+      <button class="editor-tool" data-tool="exit"><i class="fa-solid fa-flag-checkered"></i>Выход</button>
+      <button class="editor-tool" data-tool="clot"><i class="fa-solid fa-ghost"></i>Враг</button>
+      <button class="editor-tool" data-tool="erase"><i class="fa-solid fa-eraser"></i>Ластик</button>
+    </div>
+    <div class="editor-actions">
+      <button class="btn btn-secondary" id="btn-editor-test"><i class="fa-solid fa-play"></i> Тест</button>
+      <button class="btn btn-secondary" id="btn-editor-save"><i class="fa-solid fa-floppy-disk"></i> Сохранить</button>
+      <button class="btn btn-secondary" id="btn-editor-export"><i class="fa-solid fa-file-export"></i> Экспорт</button>
+      <button class="btn btn-secondary" id="btn-editor-import"><i class="fa-solid fa-file-import"></i> Импорт</button>
+      <button class="btn btn-secondary" id="btn-editor-library"><i class="fa-solid fa-book"></i> Библиотека</button>
+      <button class="btn btn-secondary" id="btn-editor-clear"><i class="fa-solid fa-broom"></i> Очистить</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-library" class="screen">
+  <div class="top-bar">
+    <button class="icon-btn" id="btn-library-back"><i class="fa-solid fa-arrow-left"></i></button>
+    <h2>Мои уровни</h2>
+  </div>
+  <div class="library-wrap" id="library-wrap"></div>
 </div>
 
 <div id="screen-levels" class="screen">
@@ -419,48 +461,6 @@ button{font-family:inherit;border:none;cursor:pointer;background:none;color:inhe
       <button class="dpad-btn dpad-down" data-dir="down"><i class="fa-solid fa-chevron-down"></i></button>
     </div>
   </div>
-</div>
-
-<div id="screen-editor" class="screen">
-  <div class="top-bar">
-    <button class="icon-btn" id="btn-editor-back"><i class="fa-solid fa-arrow-left"></i></button>
-    <h2>Редактор уровней</h2>
-  </div>
-  <div class="editor-wrap">
-    <div class="editor-size-control">
-      <button id="editor-size-dec">−</button>
-      <span id="editor-size-label">5×5</span>
-      <button id="editor-size-inc">+</button>
-    </div>
-    <div class="editor-canvas-wrap">
-      <canvas id="editor-canvas"></canvas>
-    </div>
-    <div class="editor-tools">
-      <button class="editor-tool active" data-tool="empty"><i class="fa-regular fa-square"></i>Пусто</button>
-      <button class="editor-tool" data-tool="wall"><i class="fa-solid fa-cube"></i>Стена</button>
-      <button class="editor-tool" data-tool="heart"><i class="fa-solid fa-heart"></i>Сердце</button>
-      <button class="editor-tool" data-tool="spike"><i class="fa-solid fa-triangle-exclamation"></i>Шип</button>
-      <button class="editor-tool" data-tool="start"><i class="fa-solid fa-person"></i>Старт</button>
-      <button class="editor-tool" data-tool="exit"><i class="fa-solid fa-flag-checkered"></i>Выход</button>
-      <button class="editor-tool" data-tool="clot"><i class="fa-solid fa-ghost"></i>Враг</button>
-      <button class="editor-tool" data-tool="erase"><i class="fa-solid fa-eraser"></i>Ластик</button>
-    </div>
-    <div class="editor-actions">
-      <button class="btn btn-secondary" id="btn-editor-test"><i class="fa-solid fa-play"></i> Тест</button>
-      <button class="btn btn-secondary" id="btn-editor-save"><i class="fa-solid fa-floppy-disk"></i> Сохранить</button>
-      <button class="btn btn-secondary" id="btn-editor-export"><i class="fa-solid fa-file-export"></i> Экспорт</button>
-      <button class="btn btn-secondary" id="btn-editor-import"><i class="fa-solid fa-file-import"></i> Импорт</button>
-      <button class="btn btn-secondary" id="btn-editor-clear" style="grid-column:span 2;"><i class="fa-solid fa-broom"></i> Очистить</button>
-    </div>
-  </div>
-</div>
-
-<div id="screen-library" class="screen">
-  <div class="top-bar">
-    <button class="icon-btn" id="btn-library-back"><i class="fa-solid fa-arrow-left"></i></button>
-    <h2>Мои уровни</h2>
-  </div>
-  <div class="library-wrap" id="library-wrap"></div>
 </div>
 
 <div id="overlay-win" class="overlay">
@@ -636,6 +636,8 @@ function goTo(id){
   S.screen = id;
   S.gameActive = (id === 'screen-game');
   if (S.gameActive) requestAnimationFrame(() => requestAnimationFrame(fitCanvas));
+  if (id === 'screen-editor') setTimeout(() => renderEditor(), 100);
+  if (id === 'screen-library') renderLibrary();
 }
 
 const SAVE_KEY = 'pulse_ds_v1_3';
@@ -680,7 +682,6 @@ function shuffle(arr, rand){
   return arr;
 }
 
-// ============ УЛУЧШЕННАЯ ГЕНЕРАЦИЯ УРОВНЕЙ ============
 function levelSize(lvl){
   if (lvl <= 5) return 3;
   if (lvl <= 15) return 4;
@@ -693,8 +694,6 @@ function levelSize(lvl){
 function generateLevel(lvl){
   const size = levelSize(lvl);
   const rand = seededRandom(lvl * 7919 + 1013);
-  
-  // Создаём пустую сетку
   const grid = [];
   for (let y = 0; y < size; y++){
     grid[y] = [];
@@ -702,20 +701,14 @@ function generateLevel(lvl){
       grid[y][x] = { wall: false, heart: false, spike: false, exit: false, clot: false };
     }
   }
-  
-  // Старт всегда в (0,0), выход в (size-1, size-1)
   grid[0][0].wall = false;
   grid[size-1][size-1].wall = false;
   grid[size-1][size-1].exit = true;
   
-  // Шаг 1: Генерируем основной "коридор" от старта к выходу
-  // Используем случайный путь с предпочтением движения вправо/вниз
   const mainPath = generateMainPath(size, rand);
   mainPath.forEach(p => { grid[p.y][p.x].wall = false; });
   
-  // Шаг 2: Добавляем дополнительные открытые клетки для разнообразия
-  // Но не слишком много, чтобы уровень оставался интересным
-  const openness = 0.35 + (lvl / TOTAL_LEVELS) * 0.15; // 35-50% клеток открыты
+  const openness = 0.35 + (lvl / TOTAL_LEVELS) * 0.15;
   for (let y = 0; y < size; y++){
     for (let x = 0; x < size; x++){
       if (grid[y][x].wall && rand() < openness * 0.3){
@@ -724,36 +717,27 @@ function generateLevel(lvl){
     }
   }
   
-  // Шаг 3: Проверяем связность — все открытые клетки должны быть достижимы
   const reachable = bfsReach(grid, 0, 0);
   for (let y = 0; y < size; y++){
     for (let x = 0; x < size; x++){
       if (!grid[y][x].wall && !reachable[y][x]){
-        grid[y][x].wall = true; // Изолированные клетки делаем стенами
+        grid[y][x].wall = true;
       }
     }
   }
   
-  // Шаг 4: Находим кратчайший путь (это "золотая дорожка")
   const shortestPath = findShortestPath(grid, 0, 0, size-1, size-1);
   if (!shortestPath || shortestPath.length < 3){
-    // Если путь слишком короткий — добавляем обход
     carveAdditionalPath(grid, size, rand);
   }
   const pathSet = new Set(shortestPath.map(p => p.y * size + p.x));
   
-  // Шаг 5: Размещаем сердца ТОЛЬКО на достижимых клетках, не на шипах
-  // Стратегия: сердца должны быть на пути или рядом с ним
   const heartCount = Math.max(2, Math.floor(size * size * 0.15));
   const heartCandidates = [];
-  
-  // Кандидаты: клетки на кратчайшем пути (кроме старта и выхода)
   for (const p of shortestPath){
     if ((p.x === 0 && p.y === 0) || (p.x === size-1 && p.y === size-1)) continue;
     heartCandidates.push({x: p.x, y: p.y, priority: 2});
   }
-  
-  // Кандидаты: клетки рядом с путём (на расстоянии 1)
   const nearPath = new Set();
   for (const p of shortestPath){
     for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
@@ -767,11 +751,8 @@ function generateLevel(lvl){
       }
     }
   }
-  
-  // Сортируем по приоритету и перемешиваем
   heartCandidates.sort((a, b) => b.priority - a.priority);
   shuffle(heartCandidates, rand);
-  
   let heartsPlaced = 0;
   const placedHearts = new Set();
   for (const c of heartCandidates){
@@ -784,8 +765,6 @@ function generateLevel(lvl){
     heartsPlaced++;
   }
   
-  // Шаг 6: Размещаем шипы — НИКОГДА на кратчайшем пути
-  // Шипы только на "обходных" клетках, чтобы игрок мог их избежать
   const spikeCount = Math.min(Math.floor((lvl - 2) / 4), Math.floor(size * size * 0.12));
   const spikeCandidates = [];
   for (let y = 0; y < size; y++){
@@ -793,25 +772,21 @@ function generateLevel(lvl){
       if (grid[y][x].wall) continue;
       if ((x === 0 && y === 0) || (x === size-1 && y === size-1)) continue;
       if (grid[y][x].heart) continue;
-      if (pathSet.has(y * size + x)) continue; // Не на главном пути
+      if (pathSet.has(y * size + x)) continue;
       spikeCandidates.push({x, y});
     }
   }
   shuffle(spikeCandidates, rand);
-  
   let spikesPlaced = 0;
   for (const c of spikeCandidates){
     if (spikesPlaced >= spikeCount) break;
-    // Проверяем, что шип не блокирует единственный путь к сердцу
     if (!wouldBlockHeart(grid, c.x, c.y, size, placedHearts, pathSet)){
       grid[c.y][c.x].spike = true;
       spikesPlaced++;
     }
   }
   
-  // Шаг 7: Враг (сгусток) — только на уровнях >= 8
   if (lvl >= 8){
-    // Размещаем врага как можно дальше от игрока
     const far = findFarthest(grid, 0, 0);
     if (far.d > 3){
       grid[far.y][far.x].clot = true;
@@ -827,26 +802,19 @@ function generateMainPath(size, rand){
   while (x < size - 1 || y < size - 1){
     const canR = x < size - 1;
     const canD = y < size - 1;
-    // Добавляем случайные отклонения для интересности
     const canU = y > 0 && rand() < 0.15 && path.length > 2;
     const canL = x > 0 && rand() < 0.15 && path.length > 2;
-    
     const moves = [];
     if (canR) moves.push({x: x+1, y: y});
     if (canD) moves.push({x: x, y: y+1});
     if (canU) moves.push({x: x, y: y-1});
     if (canL) moves.push({x: x-1, y: y});
-    
-    // Предпочитаем движение к цели
     const best = moves.filter(m => (size-1-m.x) + (size-1-m.y) < (size-1-x) + (size-1-y));
     const chosen = (best.length > 0 && rand() < 0.7) ? best[Math.floor(rand() * best.length)] : moves[Math.floor(rand() * moves.length)];
-    
     x = chosen.x; y = chosen.y;
-    // Проверяем, не возвращаемся ли назад
     const alreadyInPath = path.some(p => p.x === x && p.y === y);
     if (!alreadyInPath) path.push({x, y});
     else {
-      // Если застряли — просто двигаемся вперёд
       if (x < size - 1) x++;
       else if (y < size - 1) y++;
       path.push({x, y});
@@ -856,7 +824,6 @@ function generateMainPath(size, rand){
 }
 
 function carveAdditionalPath(grid, size, rand){
-  // Добавляем альтернативные пути
   for (let i = 0; i < 3; i++){
     let x = Math.floor(rand() * size);
     let y = Math.floor(rand() * size);
@@ -876,11 +843,9 @@ function carveAdditionalPath(grid, size, rand){
 }
 
 function wouldBlockHeart(grid, sx, sy, size, hearts, pathSet){
-  // Проверяем, не блокирует ли размещение шипа доступ к сердцу
   for (const key of hearts){
     const hx = key % size;
     const hy = Math.floor(key / size);
-    // Временно ставим стену
     grid[sy][sx].wall = true;
     const reachable = bfsReach(grid, 0, 0);
     grid[sy][sx].wall = false;
@@ -965,7 +930,6 @@ function clotSpeed(lvl){
   return base * DIFFICULTY[S.settings.difficulty].clotSpeedMult;
 }
 
-// ============ CANVAS ============
 let canvas, ctx;
 let canvasSize = 300;
 let cellSize = 100;
@@ -998,35 +962,35 @@ function fitCanvas(){
     S.clot.vy = (S.clot.y + 0.5) * cellSize;
   }
 }
-window.addEventListener('resize', () => setTimeout(fitCanvas, 80));
-window.addEventListener('orientationchange', () => setTimeout(fitCanvas, 250));
+window.addEventListener('resize', () => {
+  setTimeout(fitCanvas, 80);
+  if (S.screen === 'screen-editor') setTimeout(renderEditor, 100);
+});
+window.addEventListener('orientationchange', () => {
+  setTimeout(fitCanvas, 250);
+  if (S.screen === 'screen-editor') setTimeout(renderEditor, 300);
+});
 
-// ============ START LEVEL ============
 let startLock = false;
 async function startLevel(lvl, customData){
   if (startLock) return;
   startLock = true;
-  
   $('overlay-win').classList.remove('active');
   $('overlay-lose').classList.remove('active');
   $('overlay-pause').classList.remove('active');
-  
   S.isCustomLevel = !!customData;
   $('ll-num').textContent = customData ? '★' : lvl;
   $('level-loading').classList.add('active');
-  
   await new Promise(r => setTimeout(r, 450));
-  
   if (customData){
     S.currentLevel = -1;
-    S.grid = customData.grid;
+    S.grid = JSON.parse(JSON.stringify(customData.grid));
     S.size = S.grid.length;
   } else {
     S.currentLevel = lvl;
     S.grid = generateLevel(lvl);
     S.size = S.grid.length;
   }
-  
   S.player = { x: 0, y: 0 };
   S.pulse = DIFFICULTY[S.settings.difficulty].startPulse;
   S.gameState = 'playing';
@@ -1040,7 +1004,6 @@ async function startLevel(lvl, customData){
   S.clot = null;
   S.levelStartTime = Date.now();
   S.levelElapsed = 0;
-  
   for (let y = 0; y < S.size; y++){
     for (let x = 0; x < S.size; x++){
       if (S.grid[y][x].heart) S.heartsTotal++;
@@ -1055,14 +1018,11 @@ async function startLevel(lvl, customData){
       }
     }
   }
-  
   $('game-lvl-num').textContent = customData ? '★' : lvl;
   updateHeartsUI();
   updatePulseUI();
   updateTimeUI();
-  
   goTo('screen-game');
-  
   await new Promise(r => setTimeout(r, 30));
   initCanvas();
   fitCanvas();
@@ -1072,14 +1032,12 @@ async function startLevel(lvl, customData){
     S.clot.vx = (S.clot.x + 0.5) * cellSize;
     S.clot.vy = (S.clot.y + 0.5) * cellSize;
   }
-  
   setTimeout(() => {
     $('level-loading').classList.remove('active');
     startLock = false;
   }, 220);
 }
 
-// ============ TIMER ============
 function updateTimer(){
   if (S.gameActive && S.gameState === 'playing'){
     S.levelElapsed = (Date.now() - S.levelStartTime) / 1000;
@@ -1091,30 +1049,25 @@ function updateTimeUI(){
   if (el) el.textContent = formatTime(S.levelElapsed);
 }
 
-// ============ MOVE ============
 let moveLock = false;
 function tryMove(dx, dy){
   if (moveLock) return;
   if (S.gameState !== 'playing') return;
   moveLock = true;
   setTimeout(() => { moveLock = false; }, 55);
-  
   const nx = S.player.x + dx;
   const ny = S.player.y + dy;
   const n = S.size;
   if (nx < 0 || nx >= n || ny < 0 || ny >= n) return;
   if (S.grid[ny][nx].wall){ vibrate(6); return; }
-  
   const diff = DIFFICULTY[S.settings.difficulty];
   S.player.x = nx;
   S.player.y = ny;
   S.moveCount++;
   S.pulse -= diff.moveCost;
-  
   const cell = S.grid[ny][nx];
   const px = (nx + 0.5) * cellSize;
   const py = (ny + 0.5) * cellSize;
-  
   if (cell.heart){
     cell.heart = false;
     S.pulse = Math.min(MAX_PULSE, S.pulse + diff.heartBonus);
@@ -1125,7 +1078,6 @@ function tryMove(dx, dy){
     vibrate(12);
     updateHeartsUI();
   }
-  
   if (cell.spike){
     S.pulse -= diff.spikeDamage;
     S.spikeHits++;
@@ -1135,22 +1087,18 @@ function tryMove(dx, dy){
     SFX.spike();
     vibrate(45);
   }
-  
   if (cell.exit){
     win();
     return;
   }
-  
   if (S.pulse <= 0){
     S.pulse = 0;
     updatePulseUI();
     lose('Пульс упал до нуля');
     return;
   }
-  
   updatePulseUI();
   if (!cell.heart && !cell.spike) SFX.move();
-  
   if (S.clot && S.clot.x === S.player.x && S.clot.y === S.player.y){
     clotHit();
   }
@@ -1162,7 +1110,6 @@ function updateClot(dt){
   S.clot.pulse += dt;
   if (S.clot.timer > 0) return;
   S.clot.timer = S.clot.speed;
-  
   const next = nextStepBFS(S.grid, S.clot.x, S.clot.y, S.player.x, S.player.y);
   if (!next) return;
   S.clot.x = next.x;
@@ -1223,20 +1170,16 @@ function clotHit(){
   updatePulseUI();
 }
 
-// ============ WIN / LOSE ============
 function win(){
   if (S.gameState !== 'playing') return;
   S.gameState = 'won';
   SFX.win();
   vibrate([20, 40, 20]);
-  
   const allHearts = S.heartsTotal > 0 && S.heartsCollected === S.heartsTotal;
   const halfPulse = S.pulse >= MAX_PULSE * 0.5;
-  
   let stars = 1;
   if (allHearts && halfPulse) stars = 3;
   else if (allHearts || halfPulse) stars = 2;
-  
   if (!S.isCustomLevel){
     const prev = S.completed[S.currentLevel] || 0;
     if (stars > prev) S.completed[S.currentLevel] = stars;
@@ -1245,15 +1188,12 @@ function win(){
     }
     saveProgress();
   }
-  
   $('win-title').textContent = S.isCustomLevel ? 'Уровень пройден!' : (S.currentLevel === TOTAL_LEVELS ? 'ВСЁ ПРОЙДЕНО' : 'Уровень пройден');
   $('win-pulse').textContent = Math.round(S.pulse);
   $('win-hearts').textContent = S.heartsCollected + '/' + S.heartsTotal;
   $('win-time').textContent = formatTime(S.levelElapsed);
   $('btn-next').style.display = S.isCustomLevel || S.currentLevel === TOTAL_LEVELS ? 'none' : 'flex';
-  
   for (let i = 1; i <= 3; i++) $('star-' + i).classList.remove('on');
-  
   setTimeout(() => {
     $('overlay-win').classList.add('active');
     for (let i = 1; i <= stars; i++){
@@ -1290,7 +1230,6 @@ function resumeGame(){
   $('overlay-pause').classList.remove('active');
 }
 
-// ============ PARTICLES ============
 function spawnParticles(x, y, color, count){
   for (let i = 0; i < count; i++){
     const a = Math.random() * Math.PI * 2;
@@ -1305,7 +1244,6 @@ function addFloater(x, y, text, color){
   S.floaters.push({ x, y, text, color, life: 1.0, maxLife: 1.0, vy: -70 });
 }
 
-// ============ UI UPDATE ============
 function updatePulseUI(){
   const pct = clamp(S.pulse, 0, MAX_PULSE) / MAX_PULSE * 100;
   const fill = $('pulse-fill');
@@ -1323,13 +1261,11 @@ function updateHeartsUI(){
   if (el) el.textContent = S.heartsCollected + '/' + S.heartsTotal;
 }
 
-// ============ RENDER ============
 function render(dt){
   if (!S.gameActive || !canvas || !S.grid.length) return;
   const n = S.size;
   const cs = cellSize;
   const T = S.animTime;
-  
   let sx = 0, sy = 0;
   if (S.shakeTime > 0){
     S.shakeTime = Math.max(0, S.shakeTime - dt);
@@ -1337,7 +1273,6 @@ function render(dt){
     sx = (Math.random() - 0.5) * mag;
     sy = (Math.random() - 0.5) * mag;
   }
-  
   ctx.save();
   ctx.clearRect(0, 0, canvasSize, canvasSize);
   const bgGrad = ctx.createRadialGradient(canvasSize/2, canvasSize/2, 0, canvasSize/2, canvasSize/2, canvasSize * 0.75);
@@ -1345,32 +1280,26 @@ function render(dt){
   bgGrad.addColorStop(1, '#0A0E13');
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, canvasSize, canvasSize);
-  
   ctx.translate(sx, sy);
-  
   for (let y = 0; y < n; y++){
     for (let x = 0; x < n; x++){
       drawCell(x, y, cs, T);
     }
   }
-  
   const tX = (S.player.x + 0.5) * cs;
   const tY = (S.player.y + 0.5) * cs;
   const k = 1 - Math.pow(0.0001, dt);
   S.playerVisual.x += (tX - S.playerVisual.x) * k;
   S.playerVisual.y += (tY - S.playerVisual.y) * k;
-  
   if (S.clot){
     const cx = (S.clot.x + 0.5) * cs;
     const cy = (S.clot.y + 0.5) * cs;
     S.clot.vx += (cx - S.clot.vx) * k;
     S.clot.vy += (cy - S.clot.vy) * k;
   }
-  
   if (S.settings.hints) drawHints(cs, T);
   if (S.clot) drawClot(S.clot.vx, S.clot.vy, cs, T);
   drawPlayer(S.playerVisual.x, S.playerVisual.y, cs * 0.38, T);
-  
   if (S.settings.particles){
     for (let i = S.particles.length - 1; i >= 0; i--){
       const p = S.particles[i];
@@ -1385,7 +1314,6 @@ function render(dt){
     }
     ctx.globalAlpha = 1;
   }
-  
   for (let i = S.floaters.length - 1; i >= 0; i--){
     const f = S.floaters[i];
     f.y += f.vy * dt; f.life -= dt;
@@ -1402,7 +1330,6 @@ function render(dt){
   }
   ctx.globalAlpha = 1;
   ctx.restore();
-  
   if (S.gameState === 'playing' && S.pulse < 30){
     const intensity = (30 - S.pulse) / 30;
     const grd = ctx.createRadialGradient(canvasSize/2, canvasSize/2, canvasSize * 0.3, canvasSize/2, canvasSize/2, canvasSize * 0.75);
@@ -1416,7 +1343,6 @@ function render(dt){
 function drawCell(x, y, cs, T){
   const cell = S.grid[y][x];
   const px = x * cs, py = y * cs;
-  
   if (cell.wall){
     const pad = Math.max(1.5, cs * 0.04);
     const r = Math.max(3, cs * 0.14);
@@ -1432,10 +1358,8 @@ function drawCell(x, y, cs, T){
     roundRect(px + pad + 0.5, py + pad + 0.5, cs - pad*2 - 1, cs - pad*2 - 1, r); ctx.stroke();
     return;
   }
-  
   ctx.strokeStyle = 'rgba(255,255,255,0.025)'; ctx.lineWidth = 1;
   ctx.strokeRect(px + 0.5, py + 0.5, cs - 1, cs - 1);
-  
   if (cell.heart){
     const cx = px + cs/2, cy = py + cs/2;
     const ps = 1 + Math.sin(T * 3 + x * 0.5 + y * 0.7) * 0.08;
@@ -1455,7 +1379,6 @@ function drawCell(x, y, cs, T){
     ctx.ellipse(-size * 0.25, -size * 0.35, size * 0.15, size * 0.25, -0.4, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   }
-  
   if (cell.spike){
     const cx = px + cs/2, cy = py + cs/2;
     const s = cs * 0.55;
@@ -1471,7 +1394,6 @@ function drawCell(x, y, cs, T){
     tipGlow.addColorStop(0, 'rgba(230,57,70,0.5)'); tipGlow.addColorStop(1, 'rgba(230,57,70,0)');
     ctx.fillStyle = tipGlow; ctx.beginPath(); ctx.arc(cx, cy - s * 0.4, s * 0.4, 0, Math.PI * 2); ctx.fill();
   }
-  
   if (cell.exit){
     const cx = px + cs/2, cy = py + cs/2;
     const ps = 1 + Math.sin(T * 2.5) * 0.1;
@@ -1570,13 +1492,11 @@ function roundRect(x, y, w, h, r){
   ctx.closePath();
 }
 
-// ============ GAME LOOP ============
 let lastTime = performance.now();
 function loop(now){
   const dt = Math.min(0.05, (now - lastTime) / 1000);
   lastTime = now;
   S.animTime += dt;
-  
   if (S.gameActive && S.gameState === 'playing'){
     updateClot(dt);
     updateTimer();
@@ -1587,7 +1507,6 @@ function loop(now){
   requestAnimationFrame(loop);
 }
 
-// ============ INPUT ============
 function setupInputs(){
   document.querySelectorAll('.dpad-btn').forEach(btn => {
     const handler = (e) => {
@@ -1603,7 +1522,6 @@ function setupInputs(){
     btn.addEventListener('touchstart', handler, { passive: false });
     btn.addEventListener('mousedown', handler);
   });
-  
   let tStart = null;
   canvas.addEventListener('touchstart', (e) => {
     if (S.gameState !== 'playing') return;
@@ -1627,7 +1545,6 @@ function setupInputs(){
       tapCell(t.clientX, t.clientY);
     }
   }, { passive: false });
-  
   let mStart = null;
   canvas.addEventListener('mousedown', (e) => {
     if (S.gameState !== 'playing') return;
@@ -1646,7 +1563,6 @@ function setupInputs(){
       tapCell(e.clientX, e.clientY);
     }
   });
-  
   document.addEventListener('keydown', (e) => {
     if (S.gameState !== 'playing') return;
     const k = e.key;
@@ -1658,7 +1574,6 @@ function setupInputs(){
     else if (k === 'Escape' || k === 'p' || k === 'P'){ pauseGame(); return; }
     if (d){ e.preventDefault(); initAudio(); tryMove(d[0], d[1]); }
   });
-  
   document.addEventListener('visibilitychange', () => {
     if (document.hidden){
       if (S.gameState === 'playing') pauseGame();
@@ -1679,79 +1594,6 @@ function tapCell(clientX, clientY){
   }
 }
 
-// ============ LEVELS UI ============
-function renderLevels(){
-  const wrap = $('levels-wrap');
-  if (!wrap) return;
-  wrap.innerHTML = '';
-  
-  for (const ch of CHAPTERS){
-    const label = document.createElement('div');
-    label.className = 'levels-chapter';
-    label.innerHTML = '<i class="fa-solid ' + ch.icon + '" style="color:' + ch.color + ';"></i> ' + ch.name;
-    wrap.appendChild(label);
-    const grid = document.createElement('div');
-    grid.className = 'levels-grid';
-    for (let i = ch.range[0]; i <= ch.range[1]; i++){
-      const btn = document.createElement('button');
-      btn.className = 'level-btn';
-      const stars = S.completed[i] || 0;
-      const unlocked = i <= S.maxUnlocked;
-      if (!unlocked) btn.classList.add('locked');
-      else if (stars > 0) btn.classList.add('completed');
-      else if (i === S.maxUnlocked) btn.classList.add('current');
-      const num = document.createElement('span');
-      num.className = 'lvl-num';
-      num.textContent = i;
-      btn.appendChild(num);
-      if (stars > 0){
-        const sc = document.createElement('span');
-        sc.className = 'lvl-stars';
-        sc.textContent = '★'.repeat(stars);
-        btn.appendChild(sc);
-      }
-      if (unlocked){
-        btn.addEventListener('click', () => {
-          initAudio();
-          SFX.click();
-          startLevel(i);
-        });
-      }
-      grid.appendChild(btn);
-    }
-    wrap.appendChild(grid);
-  }
-  
-  // Пользовательские уровни
-  if (S.customLevels.length > 0){
-    const label = document.createElement('div');
-    label.className = 'levels-chapter';
-    label.innerHTML = '<i class="fa-solid fa-star" style="color:var(--purple);"></i> Мои уровни';
-    wrap.appendChild(label);
-    const grid = document.createElement('div');
-    grid.className = 'levels-grid';
-    S.customLevels.forEach((lvl, idx) => {
-      const btn = document.createElement('button');
-      btn.className = 'level-btn custom';
-      const num = document.createElement('span');
-      num.className = 'lvl-num';
-      num.textContent = '★';
-      btn.appendChild(num);
-      const name = document.createElement('span');
-      name.style.cssText = 'font-size:8px;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
-      name.textContent = lvl.name;
-      btn.appendChild(name);
-      btn.addEventListener('click', () => {
-        initAudio();
-        SFX.click();
-        startLevel(-1, lvl);
-      });
-      grid.appendChild(btn);
-    });
-    wrap.appendChild(grid);
-  }
-}
-
 // ============ EDITOR ============
 let editorState = {
   size: 5,
@@ -1763,7 +1605,7 @@ let editorState = {
 function initEditor(){
   editorState.size = 5;
   resetEditorGrid();
-  renderEditor();
+  setTimeout(() => renderEditor(), 50);
 }
 
 function resetEditorGrid(){
@@ -1782,11 +1624,17 @@ function renderEditor(){
   const canvas = $('editor-canvas');
   if (!canvas) return;
   const wrap = canvas.parentElement;
-  const size = Math.min(wrap.clientWidth - 16, wrap.clientHeight - 16, 400);
+  if (!wrap) return;
+  
+  const wrapRect = wrap.getBoundingClientRect();
+  const maxSize = Math.min(wrapRect.width - 16, wrapRect.height - 16, 500);
+  const size = Math.max(200, maxSize);
+  
   canvas.style.width = size + 'px';
   canvas.style.height = size + 'px';
   canvas.width = Math.round(size * DPR);
   canvas.height = Math.round(size * DPR);
+  
   const ctx = canvas.getContext('2d');
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   
@@ -1804,9 +1652,11 @@ function renderEditor(){
         ctx.fillStyle = '#2C3540';
         ctx.fillRect(px + 2, py + 2, cs - 4, cs - 4);
         ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+        ctx.lineWidth = 1;
         ctx.strokeRect(px + 2, py + 2, cs - 4, cs - 4);
       } else {
-        ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+        ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+        ctx.lineWidth = 1;
         ctx.strokeRect(px + 0.5, py + 0.5, cs - 1, cs - 1);
       }
       
@@ -1814,6 +1664,10 @@ function renderEditor(){
         ctx.fillStyle = '#E63946';
         ctx.beginPath();
         ctx.arc(px + cs/2, py + cs/2, cs * 0.25, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.3)';
+        ctx.beginPath();
+        ctx.arc(px + cs/2 - cs*0.08, py + cs/2 - cs*0.08, cs * 0.08, 0, Math.PI * 2);
         ctx.fill();
       }
       if (cell.spike){
@@ -1829,9 +1683,16 @@ function renderEditor(){
         ctx.stroke();
       }
       if (cell.exit){
+        const grd = ctx.createRadialGradient(px + cs/2, py + cs/2, 0, px + cs/2, py + cs/2, cs * 0.35);
+        grd.addColorStop(0, 'rgba(255,200,87,0.8)');
+        grd.addColorStop(1, 'rgba(255,200,87,0)');
+        ctx.fillStyle = grd;
+        ctx.beginPath();
+        ctx.arc(px + cs/2, py + cs/2, cs * 0.35, 0, Math.PI * 2);
+        ctx.fill();
         ctx.fillStyle = '#FFC857';
         ctx.beginPath();
-        ctx.arc(px + cs/2, py + cs/2, cs * 0.3, 0, Math.PI * 2);
+        ctx.arc(px + cs/2, py + cs/2, cs * 0.2, 0, Math.PI * 2);
         ctx.fill();
       }
       if (cell.clot){
@@ -1839,12 +1700,17 @@ function renderEditor(){
         ctx.beginPath();
         ctx.arc(px + cs/2, py + cs/2, cs * 0.3, 0, Math.PI * 2);
         ctx.fill();
+        ctx.fillStyle = '#FF3D54';
+        ctx.beginPath();
+        ctx.arc(px + cs/2, py + cs/2, cs * 0.15, 0, Math.PI * 2);
+        ctx.fill();
       }
       if (x === 0 && y === 0){
-        ctx.fillStyle = 'rgba(255,255,255,0.3)';
-        ctx.font = 'bold ' + (cs * 0.3) + 'px sans-serif';
+        ctx.fillStyle = 'rgba(255,255,255,0.4)';
+        ctx.font = 'bold ' + (cs * 0.35) + 'px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('S', px + cs/2, py + cs/2 + cs * 0.1);
+        ctx.textBaseline = 'middle';
+        ctx.fillText('S', px + cs/2, py + cs/2);
       }
     }
   }
@@ -1854,7 +1720,6 @@ function editorApplyTool(x, y){
   if (x < 0 || x >= editorState.size || y < 0 || y >= editorState.size) return;
   const cell = editorState.grid[y][x];
   
-  // Сброс всех свойств
   cell.wall = false;
   cell.heart = false;
   cell.spike = false;
@@ -1867,12 +1732,22 @@ function editorApplyTool(x, y){
   else if (editorState.tool === 'exit') cell.exit = true;
   else if (editorState.tool === 'clot') cell.clot = true;
   else if (editorState.tool === 'start'){
-    // Старт всегда в (0,0)
     editorState.grid[0][0].wall = false;
   }
-  // 'empty' и 'erase' — оставляем пустым
   
   renderEditor();
+}
+
+function handleEditorInput(e){
+  const canvas = $('editor-canvas');
+  if (!canvas) return;
+  const rect = canvas.getBoundingClientRect();
+  const size = parseFloat(canvas.style.width);
+  if (!size || isNaN(size)) return;
+  const cs = size / editorState.size;
+  const x = Math.floor((e.clientX - rect.left) / cs);
+  const y = Math.floor((e.clientY - rect.top) / cs);
+  editorApplyTool(x, y);
 }
 
 // ============ LIBRARY ============
@@ -1891,8 +1766,8 @@ function renderLibrary(){
     item.className = 'library-item';
     item.innerHTML = `
       <div class="library-item-info">
-        <div class="library-item-name">${lvl.name}</div>
-        <div class="library-item-meta">${lvl.grid.length}×${lvl.grid.length} · ${formatDate(lvl.date)}</div>
+        <div class="library-item-name">${lvl.name || 'Без названия'}</div>
+        <div class="library-item-meta">${lvl.grid ? lvl.grid.length + '×' + lvl.grid.length : '?'} · ${formatDate(lvl.date)}</div>
       </div>
       <div class="library-item-actions">
         <button data-action="play" data-idx="${idx}" title="Играть"><i class="fa-solid fa-play"></i></button>
@@ -1914,7 +1789,7 @@ function renderLibrary(){
       } else if (action === 'export'){
         exportLevel(S.customLevels[idx]);
       } else if (action === 'delete'){
-        if (confirm('Удалить уровень "' + S.customLevels[idx].name + '"?')){
+        if (confirm('Удалить уровень "' + (S.customLevels[idx].name || 'Без названия') + '"?')){
           S.customLevels.splice(idx, 1);
           saveProgress();
           renderLibrary();
@@ -1938,7 +1813,9 @@ function exportLevel(lvl){
   const a = document.createElement('a');
   a.href = url;
   a.download = (lvl.name || 'level') + '.plvl';
+  document.body.appendChild(a);
   a.click();
+  document.body.removeChild(a);
   URL.revokeObjectURL(url);
   toast('Уровень экспортирован');
 }
@@ -1951,7 +1828,6 @@ function importLevel(file){
       if (!data.grid || !Array.isArray(data.grid) || !data.name){
         throw new Error('Неверный формат');
       }
-      // Валидация
       const size = data.grid.length;
       for (let y = 0; y < size; y++){
         if (!Array.isArray(data.grid[y]) || data.grid[y].length !== size){
@@ -2060,7 +1936,12 @@ function applyContrast(){
 function bindUI(){
   $('btn-play').addEventListener('click', () => { initAudio(); SFX.click(); startLevel(Math.min(S.maxUnlocked, TOTAL_LEVELS)); });
   $('btn-levels').addEventListener('click', () => { initAudio(); SFX.click(); renderLevels(); goTo('screen-levels'); });
-  $('btn-editor').addEventListener('click', () => { initAudio(); SFX.click(); initEditor(); goTo('screen-editor'); });
+  $('btn-editor').addEventListener('click', () => { 
+    initAudio(); 
+    SFX.click(); 
+    initEditor(); 
+    goTo('screen-editor');
+  });
   $('btn-settings').addEventListener('click', () => { initAudio(); SFX.click(); updateSettingsUI(); goTo('screen-settings'); });
   
   $('btn-levels-back').addEventListener('click', () => { SFX.click(); goTo('screen-menu'); });
@@ -2070,18 +1951,54 @@ function bindUI(){
   
   $('btn-game-pause').addEventListener('click', () => { SFX.click(); pauseGame(); });
   $('btn-resume').addEventListener('click', () => { SFX.click(); resumeGame(); });
-  $('btn-retry-pause').addEventListener('click', () => { SFX.click(); $('overlay-pause').classList.remove('active'); startLevel(S.isCustomLevel ? -1 : S.currentLevel, S.isCustomLevel ? S.grid : undefined); });
-  $('btn-pause-menu').addEventListener('click', () => { SFX.click(); $('overlay-pause').classList.remove('active'); S.gameState = 'idle'; renderLevels(); goTo('screen-levels'); });
+  $('btn-retry-pause').addEventListener('click', () => { 
+    SFX.click(); 
+    $('overlay-pause').classList.remove('active'); 
+    startLevel(S.isCustomLevel ? -1 : S.currentLevel, S.isCustomLevel ? {grid: S.grid} : undefined); 
+  });
+  $('btn-pause-menu').addEventListener('click', () => { 
+    SFX.click(); 
+    $('overlay-pause').classList.remove('active'); 
+    S.gameState = 'idle'; 
+    renderLevels(); 
+    goTo('screen-levels'); 
+  });
   
-  $('btn-next').addEventListener('click', () => { SFX.click(); if (S.currentLevel === TOTAL_LEVELS) goTo('screen-menu'); else startLevel(S.currentLevel + 1); });
-  $('btn-retry-win').addEventListener('click', () => { SFX.click(); $('overlay-win').classList.remove('active'); startLevel(S.isCustomLevel ? -1 : S.currentLevel, S.isCustomLevel ? {grid: S.grid} : undefined); });
-  $('btn-win-menu').addEventListener('click', () => { SFX.click(); $('overlay-win').classList.remove('active'); S.gameState = 'idle'; goTo('screen-menu'); });
+  $('btn-next').addEventListener('click', () => { 
+    SFX.click(); 
+    if (S.currentLevel === TOTAL_LEVELS) goTo('screen-menu'); 
+    else startLevel(S.currentLevel + 1); 
+  });
+  $('btn-retry-win').addEventListener('click', () => { 
+    SFX.click(); 
+    $('overlay-win').classList.remove('active'); 
+    startLevel(S.isCustomLevel ? -1 : S.currentLevel, S.isCustomLevel ? {grid: S.grid} : undefined); 
+  });
+  $('btn-win-menu').addEventListener('click', () => { 
+    SFX.click(); 
+    $('overlay-win').classList.remove('active'); 
+    S.gameState = 'idle'; 
+    goTo('screen-menu'); 
+  });
   
-  $('btn-retry').addEventListener('click', () => { SFX.click(); $('overlay-lose').classList.remove('active'); startLevel(S.isCustomLevel ? -1 : S.currentLevel, S.isCustomLevel ? {grid: S.grid} : undefined); });
-  $('btn-lose-menu').addEventListener('click', () => { SFX.click(); $('overlay-lose').classList.remove('active'); S.gameState = 'idle'; goTo('screen-menu'); });
-  $('btn-lose-levels').addEventListener('click', () => { SFX.click(); $('overlay-lose').classList.remove('active'); renderLevels(); goTo('screen-levels'); });
+  $('btn-retry').addEventListener('click', () => { 
+    SFX.click(); 
+    $('overlay-lose').classList.remove('active'); 
+    startLevel(S.isCustomLevel ? -1 : S.currentLevel, S.isCustomLevel ? {grid: S.grid} : undefined); 
+  });
+  $('btn-lose-menu').addEventListener('click', () => { 
+    SFX.click(); 
+    $('overlay-lose').classList.remove('active'); 
+    S.gameState = 'idle'; 
+    goTo('screen-menu'); 
+  });
+  $('btn-lose-levels').addEventListener('click', () => { 
+    SFX.click(); 
+    $('overlay-lose').classList.remove('active'); 
+    renderLevels(); 
+    goTo('screen-levels'); 
+  });
   
-  // Editor
   $('editor-size-dec').addEventListener('click', () => {
     if (editorState.size > 3){
       editorState.size--;
@@ -2108,27 +2025,45 @@ function bindUI(){
   });
   
   const editorCanvas = $('editor-canvas');
-  editorCanvas.addEventListener('pointerdown', (e) => {
-    editorState.isDrawing = true;
-    handleEditorInput(e);
-  });
-  editorCanvas.addEventListener('pointermove', (e) => {
-    if (editorState.isDrawing) handleEditorInput(e);
-  });
-  editorCanvas.addEventListener('pointerup', () => { editorState.isDrawing = false; });
-  editorCanvas.addEventListener('pointerleave', () => { editorState.isDrawing = false; });
+  if (editorCanvas){
+    editorCanvas.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      editorState.isDrawing = true;
+      handleEditorInput(e);
+    });
+    editorCanvas.addEventListener('pointermove', (e) => {
+      if (editorState.isDrawing){
+        e.preventDefault();
+        handleEditorInput(e);
+      }
+    });
+    editorCanvas.addEventListener('pointerup', () => { editorState.isDrawing = false; });
+    editorCanvas.addEventListener('pointerleave', () => { editorState.isDrawing = false; });
+    editorCanvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      editorState.isDrawing = true;
+      const touch = e.touches[0];
+      handleEditorInput({clientX: touch.clientX, clientY: touch.clientY});
+    }, {passive: false});
+    editorCanvas.addEventListener('touchmove', (e) => {
+      if (editorState.isDrawing){
+        e.preventDefault();
+        const touch = e.touches[0];
+        handleEditorInput({clientX: touch.clientX, clientY: touch.clientY});
+      }
+    }, {passive: false});
+    editorCanvas.addEventListener('touchend', () => { editorState.isDrawing = false; });
+  }
   
   $('btn-editor-test').addEventListener('click', () => {
-    // Валидация
-    let hasStart = false, hasExit = false;
+    let hasExit = false;
     for (let y = 0; y < editorState.size; y++){
       for (let x = 0; x < editorState.size; x++){
-        if (x === 0 && y === 0) hasStart = true;
         if (editorState.grid[y][x].exit) hasExit = true;
       }
     }
-    if (!hasStart || !hasExit){
-      toast('Нужны старт (0,0) и выход!');
+    if (!hasExit){
+      toast('Нужен выход (флажок)!');
       return;
     }
     const levelData = {
@@ -2178,6 +2113,12 @@ function bindUI(){
     e.target.value = '';
   });
   
+  $('btn-editor-library').addEventListener('click', () => {
+    SFX.click();
+    renderLibrary();
+    goTo('screen-library');
+  });
+  
   $('btn-editor-clear').addEventListener('click', () => {
     if (confirm('Очистить редактор?')){
       resetEditorGrid();
@@ -2185,7 +2126,6 @@ function bindUI(){
     }
   });
   
-  // PWA Install
   let deferredPrompt = null;
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
@@ -2203,17 +2143,75 @@ function bindUI(){
   $('btn-install-close').addEventListener('click', () => { $('install-prompt').classList.remove('show'); });
 }
 
-function handleEditorInput(e){
-  const canvas = $('editor-canvas');
-  const rect = canvas.getBoundingClientRect();
-  const size = parseFloat(canvas.style.width);
-  const cs = size / editorState.size;
-  const x = Math.floor((e.clientX - rect.left) / cs);
-  const y = Math.floor((e.clientY - rect.top) / cs);
-  editorApplyTool(x, y);
+function renderLevels(){
+  const wrap = $('levels-wrap');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+  for (const ch of CHAPTERS){
+    const label = document.createElement('div');
+    label.className = 'levels-chapter';
+    label.innerHTML = '<i class="fa-solid ' + ch.icon + '" style="color:' + ch.color + ';"></i> ' + ch.name;
+    wrap.appendChild(label);
+    const grid = document.createElement('div');
+    grid.className = 'levels-grid';
+    for (let i = ch.range[0]; i <= ch.range[1]; i++){
+      const btn = document.createElement('button');
+      btn.className = 'level-btn';
+      const stars = S.completed[i] || 0;
+      const unlocked = i <= S.maxUnlocked;
+      if (!unlocked) btn.classList.add('locked');
+      else if (stars > 0) btn.classList.add('completed');
+      else if (i === S.maxUnlocked) btn.classList.add('current');
+      const num = document.createElement('span');
+      num.className = 'lvl-num';
+      num.textContent = i;
+      btn.appendChild(num);
+      if (stars > 0){
+        const sc = document.createElement('span');
+        sc.className = 'lvl-stars';
+        sc.textContent = '★'.repeat(stars);
+        btn.appendChild(sc);
+      }
+      if (unlocked){
+        btn.addEventListener('click', () => {
+          initAudio();
+          SFX.click();
+          startLevel(i);
+        });
+      }
+      grid.appendChild(btn);
+    }
+    wrap.appendChild(grid);
+  }
+  if (S.customLevels.length > 0){
+    const label = document.createElement('div');
+    label.className = 'levels-chapter';
+    label.innerHTML = '<i class="fa-solid fa-star" style="color:var(--purple);"></i> Мои уровни';
+    wrap.appendChild(label);
+    const grid = document.createElement('div');
+    grid.className = 'levels-grid';
+    S.customLevels.forEach((lvl, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'level-btn custom';
+      const num = document.createElement('span');
+      num.className = 'lvl-num';
+      num.textContent = '★';
+      btn.appendChild(num);
+      const name = document.createElement('span');
+      name.style.cssText = 'font-size:8px;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
+      name.textContent = lvl.name;
+      btn.appendChild(name);
+      btn.addEventListener('click', () => {
+        initAudio();
+        SFX.click();
+        startLevel(-1, lvl);
+      });
+      grid.appendChild(btn);
+    });
+    wrap.appendChild(grid);
+  }
 }
 
-// ============ BOOT ============
 function boot(){
   loadProgress();
   initCanvas();
@@ -2222,11 +2220,9 @@ function boot(){
   setupInputs();
   initMenuBg();
   applyContrast();
-  
   if ('serviceWorker' in navigator){
     navigator.serviceWorker.register('service-worker.js').catch(err => console.log('SW failed:', err));
   }
-  
   const fill = $('load-fill');
   const labels = ['Инициализация...', 'Сборка уровней...', 'Калибровка пульса...', 'Готово'];
   let p = 0, stage = 0;
@@ -2238,7 +2234,6 @@ function boot(){
     if (newStage !== stage){ stage = newStage; $('load-label').textContent = labels[stage]; }
     if (p >= 100){ clearInterval(iv); $('load-label').textContent = labels[3]; }
   }, 110);
-  
   requestAnimationFrame(loop);
   setTimeout(() => goTo('screen-menu'), 1900);
 }
